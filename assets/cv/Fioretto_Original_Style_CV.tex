@@ -1,0 +1,4308 @@
+% !TeX program = pdflatex
+% Compile this file as the main document using pdfLaTeX.
+% The embedded class below generates fioretto-original-cv-generated.cls.
+% The CV content starts after the class, at the document preamble.
+\begin{filecontents*}[overwrite]{fioretto-original-cv-generated.cls}
+\ProvidesClass{fioretto-original-cv-generated}[2018/07/19  v1.9.2 'YAAC: Another Awesome CV' Class]
+\LoadClass[letterpaper]{article}
+\newif\if@showLinks   \@showLinksfalse
+
+\DeclareOption{green}{
+  \def\@green{green}
+}
+
+\DeclareOption{red}{
+  \def\@red{red}
+}
+
+\DeclareOption{indigo}{
+  \def\@indigo{indigo}
+}
+\DeclareOption{orange}{
+  \def\@orange{orange}
+}
+
+\DeclareOption{monochrome}{
+  \def\@monochrome{monochrome}
+}
+
+\DeclareOption{localFont}{
+  \def\@local{local}
+}
+
+\DeclareOption{alternative}{
+  \def\@alternative{alternate}
+}
+
+\DeclareOption{showLinks}{ \@showLinkstrue}
+
+\ProcessOptions
+
+% Dependences
+%A Few Useful Packages
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[default,light,type1]{sourcesanspro} % pdfLaTeX-compatible Source Sans Pro
+\def\bfseries@sf{m} % Match the LuaLaTeX class: bold text uses SourceSansPro-Regular.
+\RequirePackage{textcomp}
+\RequirePackage[english,french]{babel}
+\RequirePackage{url,parskip} 	    % other packages for formatting
+\RequirePackage[usenames,dvipsnames]{xcolor}
+\RequirePackage{fullpage}
+\RequirePackage[left=20mm, right=20mm,top=20mm,bottom=20mm]{geometry}
+\RequirePackage{fontawesome}
+\renewcommand*{\FAone}{\fontencoding{U}\fontfamily{fontawesomeone}\fontseries{m}\fontshape{n}\selectfont}
+\renewcommand*{\FAtwo}{\fontencoding{U}\fontfamily{fontawesometwo}\fontseries{m}\fontshape{n}\selectfont}
+\renewcommand*{\FAthree}{\fontencoding{U}\fontfamily{fontawesomethree}\fontseries{m}\fontshape{n}\selectfont}
+\RequirePackage{hyperref}
+\RequirePackage{titlesec}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{longtable} 	
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\RequirePackage[skins]{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{xparse}
+\RequirePackage{multirow}
+\RequirePackage{multicol}
+\setlength{\LTleft}{-20pt}
+
+\DeclareUnicodeCharacter{00E9}{\'{e}}
+\DeclareUnicodeCharacter{2013}{--}
+% Define default accent colors
+\definecolor{basecolor}{HTML}{000066}       %BLUE
+
+\ifundef{\@green} {
+  \ifundef{\@red} {
+    \ifundef{\@indigo}{
+      \ifundef{\@orange} {
+        \ifundef{\@monochrome} {}
+        { \definecolor{basecolor}{HTML}{000000}}
+      }
+      { \definecolor{basecolor}{HTML}{e68a00} }
+    }
+    { \definecolor{basecolor}{rgb}{0.2, 0.07, 0.48} }
+  }
+  { \definecolor{basecolor}{HTML}{b30000} }     %RED
+}
+{ \definecolor{basecolor}{rgb}{0.0, 0.62, 0.38} }
+
+\definecolor{darkGrey}{rgb}{0.28, 0.28, 0.28}
+
+\colorlet{linkcolor}{basecolor}
+\colorlet{accentcolor}{linkcolor!90}
+\colorlet{symbolcolor}{linkcolor!85}
+
+% Setup hyperref package, and colours for links
+%\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+
+\if@showLinks
+  \hypersetup{%
+    breaklinks
+  }%
+\else
+  \hypersetup{%
+    pdfborder = {0 0 0},
+    breaklinks
+  }%
+\fi
+
+% Setup fancyhdr package
+\fancyhf{}
+\fancyhfoffset{0em}
+% Remove head rule
+\renewcommand{\headrulewidth}{0pt}
+%\fancyfoot[C]{\thepage}
+\pagestyle{fancy}
+
+%\pagestyle{empty}                         % non-numbered pages
+%\font\fb=''[cmr10]''                      % for use with \LaTeX command
+
+% Setup CV sections
+\titleformat{\section}{\Large\raggedright}{}{-12pt}{}[\titlerule]
+\titlespacing{\section}{0pt}{0pt}{0pt}
+\titlespacing{\subsection}{0pt}{4pt}{0pt}
+\titlespacing{\subsubsection}{-20pt}{4pt}{-2pt}
+
+% Configure list
+% \setlist[itemize,1]{label=\faAngleRight, nosep, leftmargin=2em} 
+% \setlist[itemize,2]{label=\faAngleRight, nosep, leftmargin=1.5em} 
+\setlist[itemize,1]{label=\faAngleRight,  leftmargin=1em} 
+\setlist[itemize,2]{label=\faAngleRight,  leftmargin=0.5em} 
+
+% Setup Array : new column type
+\newcolumntype{R}[1]{>{\hfill}m{#1}}
+
+%Italian hyphenation for the word: ''corporations''
+\hyphenation{im-pre-se}
+
+% Source Sans Pro is loaded above through its Type1 package so this class can
+% compile with pdfLaTeX. The localFont option is retained for source compatibility.
+
+%New length definition
+\newlength{\rightcolumnlength}
+\setlength{\rightcolumnlength}{14.6cm}
+
+\newlength{\leftcolumn}
+\setlength{\leftcolumn}{2.0cm}
+
+% Font Awesome icons aliases
+\newcommand{\mailSymbol}{\faAt}
+\newcommand{\locationSymbol}{\faMapMarker}
+\newcommand{\infoSymbol}{\faInfo}
+\newcommand{\twitterSymbol}{\faTwitter}
+\newcommand{\viadeoSymbol}{\faViadeo}
+\newcommand{\mobileSymbol}{\faMobilePhone}
+\newcommand{\githubSymbol}{\faGithub}
+\newcommand{\linkSymbol}{\faHome}
+
+\newcommand\link[2]{\ifstrempty{#1}{#2}{{\color{linkcolor}\href{#1}{#2}}}}
+\newcommand\blink[2]{\ifstrempty{#1}{#2}{{\href{#1}{#2}}}}
+% Paper titles remain clickable; omit the redundant standalone link icons.
+\newcommand\linkicon[1]{}
+\newcommand\important[1]{\textbf #1}
+\newcommand\nemph[1]{{\color{accentcolor}\em{#1}}}
+\newcommand{\student}[1]{#1\mbox{\footnotesize\textcolor{symbolcolor}{$^\text{\faUser}$}}}
+\newcommand{\venue}[1]{{\scshape \bf{\color{black}{#1}}}}
+\renewcommand{\title}[1]{{\color{accentcolor}{#1}}}
+\newcommand{\person}[1]{{\sc\textbf{{\color{black}{#1}}}}}
+
+
+% Create a tag
+% Usage: \cvtag{<tag label>}
+\newcommand{\cvtag}[1]{%
+  \tikz[baseline]\node[anchor=base,draw=darkGrey!70,rounded corners=0.5ex,inner xsep=1ex,inner ysep =0.55ex,text height=1.3ex,text depth=.25ex]{#1};
+}
+
+% Render author's name
+% Usage: \user{<firstanme>}{<lastname>}
+\newcommand\user[2]{\color{accentcolor}{\LARGE #1 \textsc{\textbf{#2}}}\color{Black}}
+
+% Render a text with its symbol
+% Usage; \socialtext{<icon>}{<label>}
+\newcommand{\socialtext}[2]{\mbox{\textcolor{symbolcolor}{#1}\hspace{0.5em}#2\hspace{1em}}}
+
+% Render a link with its symbol
+% Usage; \sociallink{<icon>}{<label>}
+\newcommand{\sociallink}[3]{\mbox{\textcolor{symbolcolor}{#1}\hspace{0.5em}\link{#2}{#3}\hspace{1em}}}
+
+% Define author's name
+% Usage: \name{<firstname>}{<lastname>}
+% Usage: \firstname{<firstname>}
+% Usage: \lastname{<lastname>}
+% Usage: \familyname{<familyname>}
+\newcommand*{\name}[2]{\def\@firstname{#1}\def\@lastname{#2}}
+\newcommand*{\firstname}[1]{\def\@firstname{#1}}
+\newcommand*{\lastname}[1]{\def\@lastname{#1}}
+\newcommand*{\familyname}[1]{\def\@lastname{#1}}
+\def\@familyname{\@lastname}
+
+% Define author's tagline
+% Usage: \tagline{<tag line>}
+\newcommand*{\tagline}[1]{\def\@tagline{#1}}
+
+% Define author's photo
+% Usage \photo{<diameter>}{<photo>}
+\newcommand{\photo}[2]{\def\@photo{#2}\def\@photodiameter{#1}}
+
+% Render author's address
+% Usage: \address{<address>}
+\newcommand*{\address}[1]{\socialtext{\locationSymbol}{#1}}
+
+% Render author's infos
+% Usage: \infos{<infos>}
+\newcommand*{\infos}[1]{\socialtext{\infoSymbol}{#1}}
+
+% Render author's linked-in (optional)
+% Usage: \linkedin{<linked-in-nick>}
+\newcommand*{\twitter}[1]{\sociallink{\twitterSymbol}{http://www.twitter.com/#1}{#1}}
+
+\newcommand*{\gscholar}[1]{\sociallink{\faGraduationCap}{https://scholar.google.com/citations?hl=en&user=ASf9Q04AAAAJ&view_op=list_works&sortby=pubdate}{#1}}
+
+
+% Render author's personal website (optional)
+% Usage: \personalLink{<website-without-https://>}
+\newcommand*{\personalLink}[1]{\sociallink{\linkSymbol}{https://#1}{https://#1}}
+
+
+% Render author's viadeo(optional)
+% Usage: \viadeo{<viadeo-nick>}
+\newcommand*{\viadeo}[1]{\sociallink{\viadeoSymbol}{http://www.viadeo.com/fr/profile/#1}{viadeo.com/fr/profile/#1}} 
+
+% Render author's github (optional)
+% Usage: \github{<github-nick>}
+\newcommand*{\github}[1]{\sociallink{\githubSymbol}{https://www.github.com/#1}{github.com/#1}}           % Github icon + URL
+
+% Render author's email (optional)
+% Usage: \email{<email adress>}
+\newcommand*{\email}[1]{\sociallink{\mailSymbol}{mailto:#1}{#1}}
+
+% Render author's mobile phone (optional)
+% Usage: \smartphone{<mobile phone number>}
+\newcommand*\smartphone[1]{\socialtext{\mobileSymbol}{#1}}    
+
+% Render author's tagline
+\newcommand\resumetitle[1]{
+  \ifundef{\@alternative}{
+	 \par{
+	 	 \bigskip\center{\Large \color{accentcolor}\textbf{#1}\color{Black}}\par
+	 }
+	 \bigskip
+  }{
+    \color{accentcolor}\textbf{\large{#1}}\color{black}
+  }
+}
+
+\newcommand\idphoto{
+  \tikz\path[fill overzoom image={\@photo}]rectangle (\linewidth,1.2\linewidth);
+  %  \tikz\path[fill overzoom image={\@photo}]circle(radius = 0.5\linewidth);
+}
+
+% Define social entries to print in header
+\newcommand{\socialinfo}[1]{\def\@socialinfo{#1}}
+
+% Render CV header
+% Needs \@firstname, \@lastname and \@tagline to be defined
+\newcommand*{\makecvheader}{
+  \ifundef{\@alternative}{
+    \ifundef{\@photodiameter}{
+      \begin{minipage}{\linewidth}
+    }{
+      \begin{minipage}{\dimexpr\linewidth-\@photodiameter-2em}
+    }
+    \color{accentcolor}\user{\@firstname}{\@lastname}\color{black}\\
+    \small{\@socialinfo}
+    \end{minipage}
+    \ifdef{\@photodiameter}{
+      \begin{minipage}{\@photodiameter}
+        \idphoto
+      \end{minipage}
+    }{}
+    \resumetitle{\@tagline}
+  }{
+    \ifundef{\@photodiameter}{
+      \begin{minipage}{\linewidth}
+    }{
+      \begin{minipage}{\dimexpr\linewidth-\@photodiameter-2em}
+    }
+    \user{\@firstname}{\@lastname}\\[2pt]
+    \resumetitle{\@tagline}
+    \smallskip\\
+    \small{\@socialinfo}
+    \end{minipage}
+    \ifdef{\@photodiameter}{
+      \begin{minipage}{\@photodiameter}
+        \idphoto
+      \end{minipage}
+    }{}
+    %\bigskip
+  }
+}
+
+% Define a footer for CV
+% Usage: \makecvfooter{<left>}{<center>}{<right>}
+\newcommand*{\makecvfooter}[3]{%
+  \fancyfoot{}
+  \fancyfoot[L]{#1}
+  \fancyfoot[C]{#2}
+  \fancyfoot[R]{#3}
+}
+
+% Resume part title definition
+\newcommand\sectionTitle[2]{\Needspace{8\baselineskip}\section{\texorpdfstring{\color{accentcolor}#2\enspace {#1}}{#1}}}
+\newcommand\yearTitle[1]{\subsection*{\texorpdfstring{\color{accentcolor}\hspace*{0.75em}\textsc{#1}}{#1}} \vspace{-0.0em}}
+% Keep category headings with the first entry after publication reflow.
+\newcommand\subsectionTitle[1]{\Needspace{6\baselineskip}\subsubsection*{\texorpdfstring{\color{accentcolor}\hspace*{2em}\textsc{#1}}{#1}}\vspace{0.0em}}
+
+% Define the 'keywords' environment
+\newenvironment{keywords}{%
+  \renewcommand{\arraystretch}{1.1}
+
+  \begin{tabular}{>{}r>{}p{13cm}} 
+}{%
+  \end{tabular}
+}
+
+% Render a scholarshipentry in the scolarship environment
+% Usage: \scholarshipentry{<date>}{<description>}
+\newcommand\keywordsentry[2]{
+  \textbf{#1} &   #2\\ 
+}
+
+% Define a new column type for the scholarship environment
+\newcolumntype{Y}{>{\raggedleft}p{\leftcolumn}}
+\newcolumntype{E}{>{\raggedright\arraybackslash}p{\rightcolumnlength}}
+\newcolumntype{T}{>{\raggedleft}p{1.0cm}}
+
+% Define the 'scholarship' environment
+\newenvironment{pubs}{%
+  %\begin{longtable}{R{\leftcolumn} p{\rightcolumnlength}}
+  \begin{longtable}{R{1.0cm} p{15.8cm}}
+}{%
+  \end{longtable}
+  \vspace*{-1em}
+}
+
+% Each publication category counts its own entries. Totals from the previous
+% LaTeX pass supply descending labels and the summary; latexmk reruns as needed.
+\newcounter{publicationentries}
+\newcounter{bookchapterentries}
+\newcounter{editorialentries}
+\newcommand{\publicationtotal}[1]{%
+  \ifcsname publicationtotal@#1\endcsname
+    \csname publicationtotal@#1\endcsname
+  \else 0\fi
+}
+\newcommand{\publicationtotalvalue}[2]{%
+  \expandafter\gdef\csname publicationtotal@#1\endcsname{#2}%
+}
+\newcommand{\savepublicationtotal}[2]{%
+  \immediate\write\@auxout{\string\publicationtotalvalue{#1}{#2}}%
+}
+\newenvironment{publicationlist}[1]{%
+  \def\publicationgroup{#1}%
+  \setcounter{publicationentries}{0}%
+  \begin{pubs}%
+}{%
+  \end{pubs}%
+  \savepublicationtotal{\publicationgroup}{\arabic{publicationentries}}%
+}
+\newcommand{\publicationnumber}[1]{%
+  \stepcounter{publicationentries}%
+  \ifdefined\publicationgroup
+    \ifcsname publicationtotal@\publicationgroup\endcsname
+      \number\numexpr\publicationtotal{\publicationgroup}-\value{publicationentries}+1\relax
+    \else #1\fi
+  \else #1\fi
+}
+
+\newcommand\confentryShort[5]{
+  {c#1.} & \color{accentcolor}{#2}. \blink{#5}{\title{#3}}. {#4}.\\
+}
+
+\newcommand\confentryShortAwd[6]{
+  {c#1.} & \color{accentcolor}{#2}. \blink{#5}{\title{#3}}. {#4}. {\awardText{[#6]}.}\\
+}
+
+%%%%%%%%%%%%%%%%%%
+%% journals
+%%%%%%%%%%%%%%%%%%
+\newcommand\journalentry[5]{
+  \textbf{\publicationnumber{#1}.} & \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}.\\[0.1em]
+}
+\newcommand\journalentryAwd[7]{
+  \textbf{\publicationnumber{#1}.} & {\color{purple}{\faTrophy}} \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}. {\awardText{#6} #7.}\\[0.1em]
+}
+
+\newcommand\journalentryIF[6]{
+  \textbf{\publicationnumber{#1}.} & \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}. [{\bf Impact Factor}: #6].\\[0.1em]
+}
+\newcommand\journalentryIFAwd[8]{
+  \textbf{\publicationnumber{#1}.} & {\color{purple}{\faTrophy}} \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}. [{\bf Impact Factor}: #6]. {\awardText{#7} #8.}\\[0.1em]
+}
+
+%%%%%%%%%%%%%%%%%%
+%% conferences
+%%%%%%%%%%%%%%%%%%
+\newcommand\confentry[6]{
+  %\textbf{[#1]} 
+  \textbf{\publicationnumber{#1}.} & \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}.%
+  \ifstrempty{#6}{\\[0.1em]}{\\*
+               & [{\color{gray}{Acceptance Rate}}: #6]. \\[0.1em]}%
+}
+
+\newcommand\confentryAwd[8]{
+  %\textbf{[#1]} 
+  \textbf{\publicationnumber{#1}.} & {\color{purple}{\faTrophy}} \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}.\\*
+  & [{\color{gray}{Acceptance Rate}}: #6]. {\awardText{#7} #8.}\\[0.1em]
+}
+
+%%%%%%%%%%%%%%%%%%
+%% workshops
+%%%%%%%%%%%%%%%%%%
+\newcommand\wsentry[5]{
+  %\textbf{[\label{w#1}{#1}]} 
+  \textbf{\publicationnumber{#1}.}
+  & \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}.\\[0.1em]
+}
+
+\newcommand\wsentryAR[6]{
+  %\textbf{[\label{w#1}{#1}]} 
+  \textbf{\publicationnumber{#1}.}
+  & \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}.\\*
+               & [{\bf Acceptance Rate}: #6]. \\[0.1em]
+}
+
+\newcommand\wsentryAwd[7]{
+  %\textbf{[\label{w#1}{#1}]} 
+  \textbf{\publicationnumber{#1}.}
+  & {\color{purple}{\faTrophy}} \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}. {\awardText{#6} #7.}\\[0.1em]
+}
+
+\newcommand\wsentryAwdAR[8]{
+  %\textbf{[\label{w#1}{#1}]} 
+  \textbf{\publicationnumber{#1}.}
+  & {\color{purple}{\faTrophy}} \blink{#5}{\title{#3}}.\linkicon{#5} #2. {#4}.\\*
+  & [{\bf Acceptance Rate}: #6]. {\awardText{#7} #8.}\\[0.1em]
+}
+
+
+
+
+\newenvironment{awards}{%
+  \begin{longtable}{R{2cm}p{\rightcolumnlength}}
+}{%
+  \end{longtable}
+   \vspace*{-1em}
+}
+
+\newcommand*{\press}[2]{
+  \link{#1}{\mbox{\textcolor{symbolcolor}{\faExternalLink}}~#2}
+}
+
+% Render a award entry in the awards environment
+% Usage: \awardentry{<date>}{<description>}{<Event>}{<Link>{press}}
+\newcommand\awardentryN[3]{
+  #1    &  \textbf{#2},  {#3}.\\
+}
+
+\newcommand\awardentry[5]{
+  #1    &  \textbf{#2},  #3.\hspace{0.1em}\press{#4}{#5}\\
+}
+
+\newcommand\awardentryD[6]{
+  #1    &  \textbf{#2},  #3.\hspace{0.1em}\press{#4}{#5}\\*
+        & \begin{minipage}[t]{15.6cm}
+          {\small
+          \begin{itemize}
+          \item \textcolor{darkGrey}{#6}\vspace{0.4em}
+          \end{itemize}
+          }
+          \end{minipage}\\
+}
+
+
+% Define the 'skills' environment
+\newenvironment{skills}{%
+  \begin{longtable}{R{\leftcolumn}p{\rightcolumnlength}}
+}{%
+  \end{longtable}
+}
+
+% Render a skill in the skills environment
+% Usage: \skill{<skill>}{<level>}
+\newcommand\skill[2]{
+  \textbf{#1}    & \foreach \x in {1,...,5}{{\color{accentcolor!80} \ifnumgreater{\x}{#2}{\faCircleThin}{\faCircle}}\enspace } \\
+}
+
+% Define the 'experiences' environment
+\newenvironment{experiences}{%
+  \begin{longtable}{R{\leftcolumn}|E}}{%
+  \end{longtable} \vspace*{0.0em}}
+
+\newcommand\experience[7]{
+  \textbf{#1}    & \textbf{#2, \textsc{#3}, #4}             \\*
+  \textbf{#5}    & \begin{minipage}[t]{\rightcolumnlength}
+                     #6
+                   \end{minipage}               \\*
+                 & \footnotesize{\foreach \n in {#7}{\cvtag{\n}}} \\
+  }
+
+\newcommand\job[6]{
+  \textbf{#2}    & \textbf{#3}, \textit{#4}, #5\\
+  \textbf{#1}    & \textsc{#6} \\
+  }
+
+
+\newcommand\teach[4]{
+  \textbf{#1}    & \textbf{#2}, \textit{#3}\\*
+                 & \textsc{Course Evaluation: } {#4}\\
+  }
+
+
+% Render a consultant experience in the experiences environment
+% Usage: 
+% \consultantexperience
+%  {<End date>}      {<Consultant title>}{<Consulting Enterprise>}{<Country>}
+%  {<Start date}     {<Client title>}{<Client business unit>}
+%                    {
+%                      <Experience description (Could be a list)>
+%                    }
+%                    {<Technology list>}
+\newcommand\consultantexperience[9]{
+  \textbf{#1}    & \textbf{#2, \textsc{#3}, #4}   								\\*
+  \textbf{#5}    & \emph{#6} pour \textsc{#7}                       				\\*
+  				       & 	\begin{minipage}[t]{\rightcolumnlength}
+  						        #8
+                   	\end{minipage}										\\*
+                 & \footnotesize{\foreach \n in {#9}{\cvtag{\n}}} 	\\
+  }
+
+\newcommand\emptySeparator{\multicolumn{2}{c}{}\\[-5pt]}
+
+% Define the 'projects' environment
+\newenvironment{projects}{%
+  \begin{longtable}{l}
+}{%
+  \end{longtable}
+}
+
+\newcommand\grantentrySinglePI[7]{
+  \begin{minipage}[t]{\dimexpr(\linewidth) - 2.5em}
+    \textbf{\textsc{#1}}
+    \cvtag{\$#2} 
+    \hfill \textsc{#3--#4}\\
+    #5
+    \press{#6}{}\\
+    \textbf{PI}: #7\\
+  \end{minipage}
+  \\*
+}
+
+\newcommand\grantentryPI[8]{
+  \begin{minipage}[t]{\dimexpr(\linewidth) - 2.5em}
+    \textbf{\textsc{#1}}
+    \cvtag{\$#2}{ of \$#3}
+    \hfill \textsc{#4--#5}\\
+    #6
+    \press{#7}{}\\
+    \textbf{PI}: #8\\
+  \end{minipage}
+  \\*
+}
+
+\newcommand\grantentrycoPI[9]{
+  \begin{minipage}[t]{\dimexpr(\linewidth) - 2.5em}
+    \textbf{\textsc{#1}}
+    \cvtag{\$#2}{ of \$#3}
+    \hfill \textsc{#4--#5}\\
+    #6
+    \press{#7}{}\\
+    \textbf{PI}: #8, \textbf{co-PI}: #9\\
+  \end{minipage}
+  \\*
+}
+
+% Define the 'project' entry in the 'projects' environment
+% Usage:
+% \project
+%   {<Project name>}{<dates>}
+%   {<link1> <link2>}
+%   {<Project description>}
+%   {<techno1>,<techno2>}
+\newcommand\project[5]{
+  \begin{minipage}[t]{\dimexpr(\linewidth) - 1.5em}
+    \textbf{\textsc{#1}} \hfill \textsc{#2}\smallskip\\
+    #3\\
+    #4\smallskip\\
+    \footnotesize{\foreach \n in {#5}{\cvtag{\n}}}\\
+  \end{minipage}
+  \\*
+}
+
+
+\newcommand*\twocolumnsection[2]{
+  \begin{minipage}[t]{\dimexpr(\linewidth/2) - 3em}
+    #1
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{\dimexpr(\linewidth/2) - 3em}
+    #2
+  \end{minipage}
+  }
+
+% Define the 'referencees' environment
+\newenvironment{referees}{%
+}{%
+  \hfill
+  \bigskip
+}
+
+\newcommand*\refereeB[5]{
+  \hspace{1em}
+  \begin{minipage}[t]{\dimexpr(\linewidth/3) - 3em}
+    \begin{tabular}{>{}l >{}l}
+      \multicolumn{2}{l}{\textbf{#1}}\\
+      \multicolumn{2}{l}{{\emph{#2}}}\\
+      \multicolumn{2}{l}{\textsc{#3}}\\
+      \quad \mailSymbol & \href{mailto:#4}{#4} \\  
+      \quad \faPhone & #5 \\
+    \end{tabular}
+  \end{minipage}%
+}
+
+
+\newcommand*\referee[5]{
+  \hspace{1em}
+  \begin{minipage}[t]{\dimexpr(\linewidth/3) - 3em}
+    \begin{tabular}{>{}l >{}l}
+      \multicolumn{2}{l}{\textbf{#1}}\\
+      \multicolumn{2}{l}{\parbox[t]{8cm}{\emph{#2}}}\\
+      \multicolumn{2}{l}{\textsc{#3}}\\
+      \quad \mailSymbol & \href{mailto:#4}{#4} \\  
+      \quad \faPhone & #5 \\
+    \end{tabular}
+  \end{minipage}%
+}
+
+\newcommand*\refereeL[5]{
+  \hspace{1em}
+  \begin{minipage}[t]{\dimexpr(\linewidth/3) - 3em}
+    \begin{tabular}{>{}l >{}l}
+      \multicolumn{2}{l}{\textbf{#1}}\\
+      \multicolumn{2}{l}{\parbox[t]{7.8cm}{\emph{#2}}}\\[1.3em]
+      \multicolumn{2}{l}{\textsc{#3}}\\
+      \quad \mailSymbol & \href{mailto:#4}{#4} \\  
+      \quad \faPhone & #5 \\
+    \end{tabular}
+  \end{minipage}%
+}
+
+\definecolor{awcol}{rgb}{0.58,0.00,0.70}
+\newcommand{\awardText}[1]{\textbf{\textcolor{purple}{#1}}}
+
+\def\procACL{\venue{Association for Computational Linguistics (ACL)}}
+\def\procCVPR{\venue{The IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}}
+\def\procNAACL{\venue{North American Chapter of the Association for Computational Linguistics (NAACL)}}
+\def\procWWW{\venue{ACM Web Conferences (WWW)}}
+\def\procNeurIPS{\venue{Conference on Neural Information Processing Systems (NeurIPS)}}
+\def\procICML{\venue{International Conference on Machine Learning (ICML)}}
+\def\procICLR{\venue{International Conference on Learning Representations (ICLR)}}
+\def\procAISTATS{\venue{International Conference on Artificial Intelligence and Statistics (AISTATS)}}
+\def\procAAMAS{\venue{International Conference on Autonomous Agents and  Multiagent Systems (AAMAS)}}
+\def\procAAAI{\venue{AAAI Conference on Artificial Intelligence (AAAI)}}
+\def\procIJCAI{\venue{International Joint Conference on Artificial Intelligence (IJCAI)}}
+\def\procCP{\venue{International Conference on Principles and Practice of  Constraint Programming (CP)}}
+\def\procECAI{\venue{European Conference of Artificial Intelligence (ECAI)}}
+\def\procFAccT{\venue{ACM Conference on Fairness, Accountability, and Transparency (FAccT)}}
+\def\procISIAM{\venue{International Symposium on Artificial Intelligence and Mathematics (ISAIM)}}
+\def\procCPAIOR{\venue{International Conference on the Integration of Constraint Programming, Artificial Intelligence, and Operations Research (CPAIOR)}}
+\def\procPADL{\venue{Practical Aspects of Declarative Languages (PADL)}}
+\def\procPRIMA{\venue{International Conference on Principles and Practice of Multi-Agent Systems (PRIMA)}}
+\def\procPSCC{\venue{Power Systems Computation Conference}}
+\def\procCMSB{\venue{Computational Methods in System Biology (CMSB)}}
+\def\procPSCC{\venue{Power Systems Computation Conference (PSCC)}}
+\def\procECML{\venue{European Conference on Machine Learning (ECML)}}
+\def\procSatML{\venue{IEEE Secure and Trustworthy Machine Learning Conference}}
+%\def\procNeurIPS{\venue{Conference on Neural Information Processing Systems (NeurIPS)}}
+\def\procUAI{\venue{Conference on Uncertainty in Artificial Intelligence (UAI)}}
+\def\JAIR{\venue{Journal of Artificial Intelligence Research (JAIR)}}
+\def\AIJ{\venue{Artificial Intelligence Journal (AIJ)}}
+\def\TSG{\venue{IEEE Transactions on Smart Grids}}
+\def\TPS{\venue{IEEE Transactions on Power Systems}}
+\def\procPMAPS{\venue{International Conference on Probabilistic Methods Applied to Power Systems (PMAPS)}}
+\end{filecontents*}
+
+%! TEX program = pdflatex
+
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\documentclass[localFont,alternative]{fioretto-original-cv-generated}
+\usepackage{datetime}
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage{nicefrac}
+\usepackage{needspace}
+\definecolor{purple}{HTML}{663399}
+
+\newdateformat{monthyeardate}{%
+  \monthname[\THEMONTH], \THEYEAR}
+
+\def\citNo{5,226}
+\def\hIndex{33}
+
+\name{Ferdinando}{Fioretto}
+\tagline{Copenhaver Fellow and Associate Professor
+  \enspace\textbar\enspace Co-founder, xStar Labs}
+%\photo{2.5cm}{DCE2small2}
+\socialinfo{
+	\personalLink{nandofioretto.github.io} 
+	\email{fioretto@virginia.edu}
+	\smartphone{+1 434 982 2258}\\[2pt]
+	\address{Rice Hall 307, 
+    Computer Science, University of Virginia, Charlottesville - VA 22903 - U.S.A.}
+	% \twitter{nandofioretto}
+% 	\infos{U.S. Citizen}	
+}
+
+\begin{document}
+\makecvheader\sloppy\allowdisplaybreaks
+
+	\makecvfooter
+		{\textsc{Updated November 30, 2026}}
+		{\textsc{Ferdinando Fioretto - CV}}
+		{\thepage}
+
+	% \input{section_headline}                % Research Statement
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Research Interests
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\hspace{-12pt}	
+	\begin{tabular}{r l} 
+	{\bf Research Interests:} &
+	{Artificial Intelligence}~|~
+	{Constraint-aware AI}~|~
+	% {Privacy Preserving ML}~|~
+	% {Algorithmic Fairness}~|~
+	{Responsible AI}
+%	{Differentiable Optimization}~|~
+	%{Power Systems}.
+	\end{tabular}
+
+\medskip
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Professional Experimence
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \setlength{\LTleft}{-0pt}
+\sectionTitle{Professional Experience}{}%{\faSuitcase}
+\begin{experiences}
+  \job
+    {Jun.~2026}{present}
+    {University of Virginia}{Computer Science}
+    {Charlottesville, VA}
+    {Copenhaver Fellow and Associate Professor}
+    \emptySeparator
+
+  \textbf{present} & \textbf{xStar Labs}\\*
+                   & \textsc{Co-founder}\\
+  \emptySeparator
+
+	\job
+    {Aug.~2023}{May~2026}
+    {University of Virginia}{Computer Science}
+    {Charlottesville, VA}
+    {Assistant Professor}
+    \emptySeparator
+
+  \job
+    {Jan.~2020}{Jul.~2023}
+    {Syracuse University}{Electrical Engineering \& Computer Science}
+    {Syracuse, NY}
+    {Assistant Professor}
+\end{experiences}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Education and Training
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\sectionTitle{Education and Training}{}%{\faUniversity}
+\begin{experiences}
+    \job
+    {Sep.~2018}{Dec.~2019}
+    {Georgia Institute of Technology}
+    {School of Industrial and System Engineering}
+    {Atlanta, GA}
+    {Post-doctoral Researcher}
+    \emptySeparator
+
+   \job
+    {Sep.~2016}{Dec.~2018}
+    {University of Michigan}
+    {Industrial and Operations Engineering}
+    {Ann Arbor, MI}
+    {Research Fellow}    
+	\emptySeparator
+
+  \job
+    {Jan.~2012}{Aug.~2016}
+    {University of Udine\footnote{Dual degree with New Mexico State University}}
+    {Computer Science}
+    {Udine, IT}
+    {Ph.D.~in Computer Science}
+    \emptySeparator
+
+  \job
+    {Aug.~2010}{Dec.~2011}
+    {New Mexico State University}{Computer Science}
+    {Las Cruces, NM}
+    {MS.~in Computer Science}
+	\emptySeparator
+
+  \job
+    {}{Nov.~2009}
+    {University of Parma}{Computer Science \& Mathematics}
+    {Parma, IT}
+    {BS.~in Computer Science}
+\end{experiences}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Honors and Awards
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\setlength{\LTleft}{-20pt}
+\sectionTitle{Selected Honors and Awards}{}%{\faMortarBoard}
+
+\begin{awards}
+	\awardentryD
+	{2026}
+	{Copenhaver Fellow}
+	{University of Virginia, endowed position}
+	{https://engineering.virginia.edu/faculty-staff/endowed-positions}
+	{Link}
+	{Faculty achievement and exceptional research trajectory.}
+
+	\awardentryD
+	{2026}
+	{Best Paper Award}
+	{Institute of Industrial and System Engineers (IISE DAIS)}
+	{https://www.iise.org/Details.aspx?id=951\#dais}
+	{Link}
+	{The purpose of this competition is to honor outstanding papers in research and practice of data analytics 
+	and information systems published in any venue in the 2025-2026 year.}
+
+	\awardentryD
+	{2025}
+	{Academic Grant Program Award}
+	{NVIDIA}
+	{https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/}
+	{Link}
+	{The NVIDIA Academic Grant Program is a competitive program providing world-class computing access and resources to selected researchers.}
+
+	\awardentryD
+	{2025}
+	{DARPA Disruptive Idea Award}%{NeurIPS}
+	{NeuS 2025}
+	{https://neus-2025.github.io}
+	{Link}
+	{This award supports bold, high-risk ideas that challenge conventional thinking in AI, even if the methodologies or experimental results are still in early stages.}
+
+	\awardentryD
+	{2025}
+	{Fellowship in AI Research}
+	{LaCross Institute}% at the Annual Research Achievement Awards}
+	{https://news.darden.virginia.edu/2025/02/13/uva-darden-lacross-ai-institute-awards-fellowships-in-ai-research/}
+	{Link}
+	{Project name: \textbf{``Privacy and Fairness in AI Pipelines: From Data Collection to Decision-Making''}.\\
+	The LaCross AI Institute was established in 2024 with the mission to make the 
+	world a better place through the responsible use of AI in business by developing 
+	leaders who can manage AI businesses and solutions, guided by ethics, values, and 
+	the advancement of human well-being. 
+	The Fellowships in AI Research program, supports scholars engaging in research that 
+	has beneficial practical societal outcomes  and  provides the foundationon for substantive future work.
+	}
+
+	\awardentryD
+	{2022}
+	{Google Research Scholar Award}{Google (Privacy)}
+	{https://research.google/outreach/research-scholar-program/recipients/}
+	{Link}
+	{
+	Project name: \textbf{``Equity of Differentially Private Decision Processes''}.\\
+	The Research Scholar Program provides unrestricted gifts to support research at institutions around the world, and is focused on funding world-class research conducted by early-career professors.
+	}
+
+	\awardentryD
+	{2022}
+	{Caspar Bowden PET Award}%{IJCAI}
+	{Privacy Enhancing Technologies (PETs)}
+	{https://petsymposium.org/award/winners.php}
+	{Link}
+	{The Caspar Bowden PET award for Outstanding Research in Privacy Enhancing Technologies is presented annually to researchers 
+	whose work makes an outstanding contribution to the theory, design, implementation, or deployment of privacy enhancing technology. The 2022 award was selected among all qualifying papers (published in \textbf{any} venue in the years 2020--2021).\\
+	The award letter reads: ``Your paper \link{https://www.ijcai.org/proceedings/2021/78}{Decision Making with Differential Privacy under the Fairness Lens} received the award especially for advancing the understanding of DP and fairness trade-offs in decision making, providing a theoretical framework and exploring a highly relevant practical problem.''}
+
+	\awardentryD
+	{2022}
+	{NSF CAREER Award}{National Science Foundation}
+	{https://ecs.syracuse.edu/about/news/electrical-engineering-and-computer-science-professor-ferdinando-fioretto-receives-national-science-foundation-nsf-career-award}
+	{Press}
+	{Project name: \textbf{``End-to-end Constrained Optimization Learning''}.
+	The Faculty Early Career Development (CAREER) Program is a Foundation-wide activity that offers the National Science Foundation's most prestigious awards  in support of early-career faculty who have the potential to serve as academic role models in research and education and to lead advances in the mismission of their department or organization. Activities pursued by early-career faculty should build a firm foundation for a lifetime of leadership in integrating education and research. 
+	}
+
+	% & \begin{minipage}[t]{15.6cm}
+	% \textcolor{darkGrey}{partment or organization. Activities pursued by early-career faculty should build a firm foundation for a lifetime of leadership in integrating education and research.}\vspace{0.4em}
+	% \end{minipage}\\
+	
+	\awardentryD
+	{2022}
+	{Amazon Research Award}{Amazon -- AWS AI (Responsible AI)}
+	{https://www.amazon.science/research-awards/program-updates/fall-2021-and-winter-2022-amazon-research-awards-recipients-announced}
+	{Press}
+	{
+	Project name: \textbf{``Toward Understanding the Unintended Disparate Impacts of Private ML Systems''}.\\
+	The Amazon Research Awards is a competitive global program which offers unrestricted funds and AWS Promotional Credits to support research at academic institutions and non-profit organizations in areas that align Amazon's mission to advance science.}
+
+	\awardentryD
+	{2022}
+	{Best Paper Award}{IEEE Transaction of Power Systems}
+	{https://ieeexplore.ieee.org/document/9729673}{Link}
+	{
+	For paper: ``\link{https://ieeexplore.ieee.org/document/9226144}{Differentially Private Optimal Power Flow for Distribution Grids}''.\\
+	This highly selective award was assigned to eight out of all IEEE-TPWRS papers published in 2019--2021.}
+
+	\awardentryD
+	{2022}
+	{Early Career Spotlight}%{IJCAI}
+	{International Joint Conference on Artificial Intelligence (IJCAI)}
+	{https://ijcai-22.org/early-career-spotlight-talks/}
+	{Link}
+	{Accompanying paper: ``\link{https://www.ijcai.org/proceedings/2022/815}{Integrating Machine Learning and Optimization to Boost Decision Making}''.\\
+	The IJCAI Early Career Spotlight talks are aimed at providing an accessible introduction to the research directions of some of the most active early career researchers in AI.
+	The talks are by invitation, based on nominations from the IJCAI program committee.
+	}
+
+	\awardentryD
+	{2021}
+	{Early Career Researcher Award}
+	{Association for Constraint Programming}
+	{https://www.a4cp.org/awards/early-career-research-award}
+	{Link}
+	{The Early Career Research Award is assigned by the Association for Constraint Programming to early career researchers for their 
+	contributions to constrained optimization.\\
+	In particular, this \emph{inaugural} award was given 
+	``for contribution to constraint programming and, in particular,
+	fundamental advances in distributed constraint satisfaction, constraint-based
+	differential privacy, fairness in artificial intelligence, and their 
+	applications in energy, mobility, and census data.''}
+
+	\awardentryD
+	{2021}
+	{Mario Gerla Young Investigator Award}{ISSNAF}
+	{https://ambwashingtondc.esteri.it/ambasciata_washington/en/sala-stampa/dall_ambasciata/issnaf-awards-2021-ecco-i-migliori.html}
+	{Press}
+	{
+	Established by the Gerla family in 2019 in memory of Dr.~Mario Gerla, professor of Computer Science at UCLA, the Italian Scientists and Scholars in North America Foundation confers the \emph{Young Investigator Awards} every year to outstanding, early-career, Italian researchers working in North America, in recognition of their significant and innovative contributions to computer science.
+	The award is conferred in coordination with the Italian Embassy in US.
+	}
+
+	\awardentryD
+	{2021}
+	{Best Paper Award}{IEEE Transaction of Power Systems}
+	{https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=\&arnumber=9358108}{Link}
+	{
+	For paper: ``\link{https://ieeexplore.ieee.org/document/8854890}{Privacy-Preserving Power System Obfuscation: A Bilevel Optimization Approach}''.\\
+	This highly selective award was assigned to seven out of all IEEE-TPWRS papers published in 2018--2020.}
+
+	\awardentryD
+	{2017}
+	{Best AI Dissertation Award}{AI*IA} % The Italian Association for Artificial Intelligence (AI*IA)
+	{https://aixia.it/en/bandi-2/premi/}{Press}
+	{For Thesis ``\textbf{Exploiting the Structure of Distributed Constraint Optimization Problems with Applications in Smart Grids.}''\\
+	The ``Marco Cadoli' 'Best AI dissertation is assigned by the Italian 
+	Association for Artificial Intelligence (AI*IA) to a Ph.D. doctor 
+	who have obtained the title in an Italian University based on the 
+	quality and impact of the thesis work.
+	}
+\end{awards}
+
+%\vspace{20pt}
+
+\subsectionTitle{Other Awards}
+\begin{awards}
+	\awardentryN
+	{2026}
+	{Top Area Chair (Top AC) Award}
+	{Conference on Neural Information Processing Systems (NeurIPS)}
+	
+	\awardentry
+	{2025}
+	{Best Student Paper Award}
+	{NeurIPS AI4D3 workshop}
+	{https://ai4d3.github.io/2025/}
+	{Link}
+
+	\awardentry
+	{2025}
+	{Best Paper Award}
+	{AAAI colorai workshop}
+	{https://april-tools.github.io/colorai/}
+	{Link}
+
+	\awardentry
+	{2025}
+	{Outstanding Research Faculty Award (department nomination)}
+	{University of Virginia}% at the Annual Research Achievement Awards}
+	{https://research.virginia.edu/initiatives/research-achievement-awards/2024-research-award-winners}{Link}
+
+	\awardentry
+	{2023}
+	{ICLR Notable Reviewer Award}%{NeurIPS}
+	{International conference on Learning Representations (ICLR)} 
+	{https://blog.iclr.cc/2023/04/05/announcing-notable-reviewers-and-area-chairs-at-iclr-2023/}{Link}
+
+	\awardentry
+	{2023}
+	{NMSU CS Star Award}%{NeurIPS}
+	{New Mexico State University (NMSU)} 
+	{http://www.lascrucesbulletin.com/stories/stars-shine-as-nmsu-arts-and-sciences-honors-its-best-and-brightest,37581}{Link}
+
+	\awardentry
+	{2022}
+	{Best Paper Award nomination}%{NeurIPS}
+	{Conference on Neural Information Processing Systems (NeurIPS)} 
+	{https://web.archive.org/web/20230923113914/https://neurips.cc/Conferences/2022/ScheduleMultitrack?event=64874}{Link}
+	%{Highly selective process assigned to typically $\sim$3\% out of all paper submissions (10,411, in 2022)).}
+
+	\awardentry
+	{2022}
+	{Top Reviewer Award}%{NeurIPS}
+	{Conference on Neural Information Processing Systems (NeurIPS)} 
+	{https://neurips.cc/Conferences/2022/ProgramCommittee}{Link}
+	% {The award recognizes a small subset among all NeurIPS reviewers 
+ % 	who ``were judged to be instrumental to the review process based on Area Chair and author feedback''.
+	% }
+
+	\awardentry
+	{2021}
+	{Outstanding Reviewer Award}%{NeurIPS}
+	{Conference on Neural Information Processing Systems (NeurIPS)} 
+	{https://nips.cc/Conferences/2021/}{Link}
+	% {The award recognizes a small (8\%) subset among all NeurIPS reviewers who ``were judged to be instrumental to the review process based on Area Chair and author feedback''.
+	% }
+
+	\awardentry
+	{2020}
+	{Differentially Private Temporal Map Challenge Award, \$5000}{NIST}
+	{https://www.drivendata.co/blog/differential-privacy-winners-sprint1/}
+	{Press}
+
+	% \awardentry
+  % {2020}{Young Investigator Award Nomination}{ISSNAF} 
+	% {https://ambwashingtondc.esteri.it/ambasciata\_washington/en/sala-stampa/dall\_ambasciata/2020/11/lotta-al-covid-leucemie-ai-nuovi.html}
+	% {Press}
+
+	% \awardentry
+	% {2019}
+	% {Invited journal paper}%{IJCAI}
+	% {International Joint Conference on Artificial Intelligence (IJCAI)}
+	% {https://ijcai20.org/}{Link}
+	%{For paper \emph{``OptStream: Releasing Time Series Privately".}}
+
+	\awardentry
+	{2017}
+	{Most Visionary Workshop Paper Award}{International Conference of 
+	Autonomous Agents and Multiagent Systems (AAMAS)}
+   {https://link.springer.com/book/10.1007/978-3-319-71679-4}{Link}
+   % {For paper ``\link{https://link.springer.com/chapter/10.1007\%2F978-3-319-71679-4\_9}
+   % {A Realistic Dataset for the Smart Home Device Scheduling Problem for DCOPs}''.}
+
+\awardentryN
+{2016}{Top Graduate Student Honor's Cord}{NMSU}
+	%	New Mexico State University
+
+\awardentryN
+	{2014}{Outstanding Research Assistant Award}{Computer Science, NMSU}
+
+\awardentryN
+	{2014}{Outstanding Teaching Assistant Nomination}{NMSU}
+
+	\awardentry
+	{2013}
+	{Best Student Paper Award}{Computational Methods in System Biology (CMSB)}
+	{https://web.archive.org/web/20220814150702/https://www2.ist.ac.at/cmsb13/program/}{Link}
+	% {For paper ``\link{https://link.springer.com/chapter/10.1007\%2F978-3-642-40708-6\_11}
+	% {Constraint Programming in Community-based Gene Regulatory Network Inference}''.} 
+
+\awardentryN
+	{2013}
+	{Ph.D.~Scholarship Award ($\sim$\$50,000)}{University of Udine}
+
+\awardentryN
+   {2013}{Outstanding Teaching Assistant Award}{Computer Science, NMSU}
+
+\awardentryN
+{2013}{Computer Science Scholarship ($\$ 1500$)}{NMSU}
+
+\awardentryN
+{2012}{Honors Graduate Recognition for Outstanding Academic Success}{NMSU}
+
+\awardentryN
+{2008}{Erasmus Scholarship ($\sim \$ 14,000$)}{University of Leeds}
+
+\end{awards}
+
+% \subsectionTitle{Travel Grants}
+% \begin{awards}
+% &	AAAI'20 Tutorial and Workshops (2020), 
+% 	AAAI'18 Tutorial Grant (2018), 
+% 	CP'16 Travel Support (2016), 
+% 	IJCAI'16 Travel Support (2016), 
+% 	AAMAS'16 Travel Support (2016), 
+% 	CP'15 Travel Support (2015), 
+% 	AAMAS'15 Travel Support (2015), 
+% 	AAAI/SIGAI Doctoral Consortium Travel Support (2015), 
+%   	CP'14 Travel Support (2014),\\
+% &  	CMSB'13 Conference Funding (2013), 
+%   	RR'13 NFS Travel Support (2013), 
+%   	ASNMSU Conference Funding (2012,2013,2014,2015), 
+%   	NMSU Graduate Student Travel Grant  (2012).
+% \end{awards}	
+
+\setlength{\LTleft}{-0pt}
+
+% section_publications
+%!TEX root=cvFioretto.tex
+%Section: Scholarships and additional info
+\sectionTitle{Publications}{}%{\faBook}
+
+
+% Publication labels and summary totals are counted by category in CVlong.cls.
+\setcounter{bookchapterentries}{0}
+\setcounter{editorialentries}{0}
+
+\newcounter{tabc}
+\setcounter{tabc}{77}
+% macro to decrement, anchor, and label
+\newcommand{\labelc}[1]{%
+  \addtocounter{tabc}{-1}% subtract one
+  \phantomsection       % create a hyperlink anchor
+  \label{#1}%           % attach the label
+}
+
+\newcounter{tabw}
+\setcounter{tabw}{33}
+% macro to decrement, anchor, and label
+\newcommand{\labelw}[1]{%
+  \addtocounter{tabw}{-1}% subtract one
+  \phantomsection       % create a hyperlink anchor
+  \label{#1}%           % attach the label
+}
+
+
+
+\smallskip
+\begin{keywords}
+\keywordsentry{\textbf{Summary}:}
+{			 \faAngleRight~ \nemph{\publicationtotal{conferences}} Conference papers$^{\dagger}$
+\hspace{4pt} \faAngleRight~ \nemph{\publicationtotal{journals}} Journal articles
+\hspace{4pt} \faAngleRight~ \nemph{\publicationtotal{workshops}} Workshop papers$^{\dagger}$
+\hspace{4pt} \faAngleRight~ \nemph{\publicationtotal{editorials}} Editorial articles
+		 \\& \faAngleRight~ \nemph{\publicationtotal{bookchapters}} Book chapters
+\hspace{4pt} \faAngleRight~ \nemph{\publicationtotal{books}} Book
+\hspace{4pt} \faAngleRight~ \nemph{\publicationtotal{preprints}} Preprints and technical reports
+}
+\keywordsentry{\textbf{Google Scholar}:}
+{\textbf{Reported citations}: \citNo \hspace{8pt}
+ \textbf{H-index}: \hIndex \hspace{8pt} 
+ \gscholar{Profile} (as of November 27, 2026)
+ %\textbf{CS-rankings [from 2019]:} \nemph{12} (count)
+ }% \faExternalLink}} 
+\end{keywords}
+%\includegraphics[height=30pt]{scholar-cit.png}
+
+{\hspace{10pt}
+$^{\dagger}$: In computer science conferences are the main publication venues. Acceptance is highly competitive. 
+\begin{itemize}[left=10pt]
+\item Authors order usually follows contribution, where students are first authors and faculty advisors are listed last to reflect their supervisory role. 
+In the following, when the symbol [$\nicefrac{\alpha}{\beta}$] is used, authors are ordered alphabetically. 
+When the symbol [$c$] is used, author ordered follows contribution, regardless of their advisor or seniority role. 
+\item Names of students I supervise(d) are appended with symbol \student{}.
+\item Award winning papers are highlighted with symbol \color{purple}{\faTrophy}. 
+\end{itemize}
+}
+
+\medskip
+\subsectionTitle{Books}
+\begin{publicationlist}{books}
+\labelc{Book:25}
+\textbf{\publicationnumber{1}.} & \blink{https://www.nowpublishers.com/Article/BookDetails/9781638284765}{\title{Differential Privacy in Artificial Intelligence: From Theory to Practice}}.\linkicon{https://www.nowpublishers.com/article/BookDetails/9781638284765} {\bf Ferdinando Fioretto} and Pascal Van Hentenryck. Now Publisher, 2025. \\[0.35em]
+\end{publicationlist}
+
+\subsectionTitle{Rigorously Peer Reviewed Conferences}
+
+\smallskip
+{\it In computer science, conference proceedings serve as the primary outlet for disseminating significant research contributions.
+%Top conferences in my field are, NeurIPS, ICML, ICLR, AAAI, IJCAI, FAccT,  
+}
+
+\begin{publicationlist}{conferences}
+
+% NeurIPS 2026 main-track counts: 7,900 / 30,709 = 25.7%.
+% Source: https://dm.cs.univie.ac.at/news/story/four-papers-accepted-at-neurips-2026
+% E&D counts: 971 / 3,757 = 25.8%; source: https://xietian1.com/publications/
+\labelc{NeurIPS:26f}
+\confentry
+	{94}
+	{\student{Jinhao Liang}, Yixuan Sun, Anirban Samaddar, Sandeep Madireddy, {\bf Ferdinando Fioretto}}
+	{Chance-constrained Flow Matching for High-Fidelity Constraint-aware Generation}
+	{\procNeurIPS, 2026}
+	{https://arxiv.org/abs/2509.25157}
+	{7,900 / 30,709 = 25.7\%}
+
+\labelc{NeurIPS:26e}
+\confentry
+	{93}
+	{\student{Jinhao Liang}, Sven Koenig, {\bf Ferdinando Fioretto}}
+	{Simulation-Informed Diffusion for Decentralized Multi-robot Motion Planning}
+	{\procNeurIPS, 2026}
+	{https://arxiv.org/abs/2605.27697}
+	{7,900 / 30,709 = 25.7\%}
+
+\labelc{NeurIPS:26d}
+\confentry
+	{92}
+	{Chenrui Ma, Xi Xiao, Lin Zhao, Tianyang Wang, {\bf Ferdinando Fioretto}, Yanning Shen}
+	{Drift Flow Matching}
+	{\procNeurIPS, 2026}
+	{https://arxiv.org/abs/2605.17244}
+	{7,900 / 30,709 = 25.7\%}
+
+\labelc{NeurIPS:26c}
+\confentry
+	{91}
+	{Lize Shao, \student{Michael Cardei}, Zichen Xie, {\bf Ferdinando Fioretto}, Wenxi Wang}
+	{Constrained Code Generation with Discrete Diffusion}
+	{\procNeurIPS, 2026}
+	{https://arxiv.org/abs/2605.16829}
+	{7,900 / 30,709 = 25.7\%}
+
+\labelc{NeurIPS:26b}
+\confentry
+	{90}
+	{Mason Nakamura, Abhinav Kumar, \student{Saswat Das}, Sahar Abdelnabi, Saaduddin Mahmud, {\bf Ferdinando Fioretto}, Shlomo Zilberstein, Eugene Bagdasarian}
+	{Colosseum: Auditing Collusion in Cooperative Multi-Agent Systems}
+	{\procNeurIPS, Evaluations and Datasets Track, 2026}
+	{https://arxiv.org/abs/2602.15198}
+	{971 / 3,757 = 25.8\%}
+
+\labelc{NeurIPS:26a}
+\confentry
+	{89}
+	{\student{Huu Binh Ta}, \student{Michael Cardei}, Alvaro Velasquez, {\bf Ferdinando Fioretto}}
+	{Search-Augmented Masked Diffusion Models for Constrained Generation}
+	{\procNeurIPS, 2026}
+	{https://arxiv.org/abs/2602.02727}
+	{7,900 / 30,709 = 25.7\%}
+
+\labelc{CVPR:26}
+\confentry
+	{88}
+	{\student{Minseok Oh}, Jihun Park, Jongmin Gim, Minwoo Choi, Kyoungmin Lee, {\bf Ferdinando Fioretto}, and Sunghoon Im}
+	{FREESTYLE: An Anchor-Free Mechanism for Training-Free Style-Aligned Image Generation}
+	{\procCVPR, pages 3779--3788, 2026}
+	{https://openaccess.thecvf.com/content/CVPR2026F/html/Oh_FREESTYLE_An_Anchor-Free_Mechanism_for_Training-Free_Style-Aligned_Image_Generation_CVPRF_2026_paper.html}
+	{4,090 / 16,092 = 25.42\%}
+
+\labelc{ICLR:26a}
+\confentry
+	{87}
+	{\student{Jacob K.~Christopher}, Austin Seamann, \student{Jingyi Cui}, Sagar Khare, {\bf Ferdinando Fioretto}}
+	{Constrained Diffusion for Protein Design with Hard Structural Constraints}
+	{\procICLR, 2026}
+	{https://www.biorxiv.org/content/10.1101/2025.10.15.682365v1}
+	{5,320 / 19000 = 28.0\%} % 3704 of 11672
+
+\labelc{ICLR:26b}
+\confentryAwd
+	{86}
+	{Prince Zizhuang Wang, \student{Jinhao Liang}, Shuyi Chen, {\bf Ferdinando Fioretto}, Shixiang Zhu}
+	{Gen-DFL: Decision-Focused Generative Learning for Robust Decision Making}
+	{\procICLR, 2026}
+	{https://arxiv.org/abs/2502.05468}
+	{5,320 / 19000 = 28.0\%} % 3704 of 11672
+	{Winner of the IISE DAIS best paper competition, 2026}{}
+
+\labelc{MLSys:26}
+\confentryAwd
+	{85}
+	{\student{Jameson Sandler}, \student{Jacob K.~Christopher}, Thomas Hartvigsen, {\bf Ferdinando Fioretto}}
+	{SpecDiff-2: Scaling Diffusion Drafter Alignment For Faster Speculative Decoding}
+	{\venue{In Conference on Machine Learning and Systems (MLSys)}, 2026}
+	{https://arxiv.org/abs/2511.00606}
+	{133/504 = 26.4\%} % (MLSys 2025)
+	{[Oral]}{}
+
+\labelc{L4DC:26}
+\confentryAwd
+	{84}
+	{\student{James Kotary}, Himanshu Sharma, Ethan King, Draguna L Vrabie, {\bf Ferdinando Fioretto}, Jan Drgona}
+	{Learning to Solve Constrained Bilevel Control Co-Design Problems}
+	{\venue{Annual Learning for Dynamics \& Control Conference (L4DC)}, PMLR 331, pages 222--241, 2026}
+	{https://proceedings.mlr.press/v331/kotary26a.html}
+	{Unknown} % (L4DC 2025)
+	{[Oral]}{}
+
+
+\labelc{SatML:26}
+\confentryAwd
+	{83}
+	{Robin Staab, Nikola Jovanović, Kimberly Mai, Prakhar Ganesh, Martin Vechev, {\bf Ferdinando Fioretto}, Matthew Jagielski}
+	{SoK: Data Minimization in Machine Learning}
+  	{\procSatML, 2026}
+	{https://arxiv.org/abs/2508.10836}
+	{61 / 233  = 26.2\%} %
+	{[Oral]}{}%{(3.18\% of the submitted papers)} % 4,167 / 23,680
+
+\labelc{AAAI:26}
+\confentry
+	{82}
+	{\student{Jinhao Liang}, Sven Koenig, {\bf Ferdinando Fioretto}}
+	{Discrete-Guided Diffusion for Scalable and Safe Multi-Robot Motion Planning}
+  	{\procAAAI, 2026}
+	{https://arxiv.org/abs/2508.20095}
+	{4,167 / 23,680 = 17.6\%} % 
+	%{[Oral]}{(3.18\% of the submitted papers)} % 4,167 / 23,680
+
+\labelc{NeurIPS:25a}
+\confentryAwd
+	{81}
+	{\student{Stefano Zampini}, \student{Jacob K Christopher}, Luca Oneto, Davide Anguita, {\bf Ferdinando Fioretto}}
+	{Training-Free Constrained Generation With Stable Diffusion Models}
+  	{\procNeurIPS, 2025}
+	{https://arxiv.org/abs/2502.05625}
+	{5290 / 21575 = 24.5\%} % 
+	{[Spotlight]}{(3.18\% of the submitted papers)} % 688 / 21575
+
+\labelc{NeurIPS:25b}
+\confentry
+	{80}
+	{\student{Michael Cardei}, \student{Jacob K Christopher}, Thomas Hartvigsen, Bhavya Kailkhura, {\bf Ferdinando Fioretto}}
+	{Constrained Discrete Diffusion}
+  	{\procNeurIPS, 2025}
+	{https://arxiv.org/abs/2503.09790}
+	{5290 / 21575 = 24.5\%} % 
+	&	\hspace{4pt} \faAngleRight\, Also appeared in the \venue{AI4D3 Workshop at NeurIPS}, 2025. 
+	\hspace{4pt} \textcolor{purple}{\faTrophy {\bf [Oral]}} 
+	(6\% of the accepted papers (36\% acceptance rate)).\\[0.5em]
+
+
+\labelc{PES:25}
+\confentry
+	{79}
+	{\student{Jinhao Liang}, {\bf Ferdinando Fioretto}, Chenye Wu}
+	{Robust Bidding Strategies in Local Energy Markets}
+	{\venue{IEEE PES General Meeting}, pages 1--5, 2025}
+	{https://doi.org/10.1109/PESGM52009.2025.11225045}
+	{Unknown}
+
+\labelc{CDC:25}
+\confentry
+	{78} 
+	{Vladimir Dvorkin, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Pierre Pinson, Jalal Kazempour}
+	{Privacy-Preserving Convex Optimization: When Differential Privacy Meets Stochastic Programming}
+	{\venue{IEEE Conference on Decision and Control (CDC)}, 2025}
+	{https://arxiv.org/abs/2209.14152}
+	{1,328 / 2,318 =  57.3\%}
+
+\labelc{ICML:25}
+\confentry
+	{77} 
+	{\student{Jinhao Liang}, \student{Jacob K.~Christopher}, {Sven Koenig}, {\bf Ferdinando Fioretto}}
+	{Simultaneous Multi-Robot Motion Planning with Projected Diffusion Models}
+	{\procICML, 2025}
+	{https://arxiv.org/abs/2412.17993}
+	{3,260 / 12,107 = 26.9\%} % (ICML 2025)
+	
+\labelc{NeuS:25}
+\confentryAwd
+	{76} 
+	{\student{Jacob K.~Christopher}, \student{Michael Cardei}, \student{Jinhao Liang}, {\bf Ferdinando Fioretto}}
+	{Neuro-symbolic Generative Diffusion Models for Physically Grounded, Robust, and Safe Generation}
+	{\venue{International Conference on Neuro-symbolic Systems (NeuS)}, 2025}
+	{~}
+	{39 / 100 = 39\%} % 3,682 of 11,500 
+	{[Oral ($\sim$10\% of accepted papers) \& DARPA Disruptive Idea Award]}{}
+	
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{2025}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+\labelc{FAccT:25}
+\confentry
+	{75}
+	{Prakhar Ganesh, \student{Cuong Tran}, Reza Shokri, {\bf Ferdinando Fioretto}}
+	{The Data Minimization Principle in Machine Learning}
+	{\procFAccT, 2025}
+	{https://arxiv.org/abs/2405.19471}
+	{812 / 3,031 = 26.8\%} % 812 submissions
+
+\labelc{ICLR:25}
+\confentryAwd
+	{74}
+	{\student{Vincenzo Di Vito}, Mostafa Mohammadian, Kyri Baker, {\bf Ferdinando Fioretto}}
+	{Learning To Solve Differential Equation Constrained Optimization Problems}
+	{\procICLR, 2025}
+	{https://arxiv.org/abs/2410.01786}
+	{3,704 / 11,672 = 31.73\%} % 3704 of 11672
+	{[Spotlight]}{(3.26\% of the submitted papers)}
+
+\labelc{NACCL:25}
+\confentryAwd
+	{73}
+	{\student{Jacob K.~Christopher}, \student{Michael Cardei}, Brian R Bartoldson, Bhavya Kailkhura, {\bf Ferdinando Fioretto}}
+	{Speculative Diffusion Decoding: Accelerating Language Generation through Diffusion}
+	{\procNAACL, 2025}
+	{https://arxiv.org/abs/2408.05636}
+	{3,185 / 7,719 = 22.5\%} %  3,185 / 719 (246 orals)
+	{[oral]}{(%22\% of the accepted papers / 
+			  14.9\% of the submitted papers)}
+&	\hspace{4pt} \faAngleRight\, Also appeared in [w28] at \venue{NeurIPS}, 2024.
+	\hspace{4pt} {[{\bf Accepted Rate}: 7.7\%].}\\[0.5em]
+
+\labelc{AISTATS:25}
+\confentry
+	{72}
+	{[$\nicefrac{\alpha}{\beta}$] {\bf Ferdinando Fioretto}, Diptangshu Sen, Juba Ziani}
+	{Differentially Private Data Release on Graphs: Inefficiencies and Unfairness}
+	{\procAISTATS, 2025}
+	{https://arxiv.org/abs/2408.05246}
+	{583 / 1,861 = 31.3\%} %583/1861  
+
+\labelc{AAAI:25}
+\confentryAwd
+	{71}
+	{\student{Joonhyuk Ko}, Juba Ziani, \student{Saswat Das}, Matt Williams, {\bf Ferdinando Fioretto}}
+	{Fairness Issues and Mitigations in (Differentially Private) Socio-demographic Data Processes}
+	{\procAAAI, 2025}
+	{https://arxiv.org/abs/2408.08471}
+	{89/469 = 23.4\%} % 89/469 (23)
+	{[Oral]}{%(5\% of the accepted papers / 
+			1.9\% of the submitted papers)}
+&	\hspace{4pt} \faAngleRight\, Also appeared in [w33] at \venue{AAAI}, 2024. 
+	\hspace{4pt} \textcolor{purple}{\faTrophy {\bf [Oral]}} (7.6\% of the accepted papers).\\[0.5em]
+
+\labelc{SaTML:25}
+\confentry
+	{70}
+	{[$c$] Khang Tran, {\bf Ferdinando Fioretto}, Issa Khalil, My T.~Thai, Linh Thi Xuan Phan, NhatHai Phan}
+	{FairDP: Achieving Fairness Certification with Differential Privacy}
+	{\venue{IEEE Secure and Trustworthy Machine Learning Conference (SaTML)}, pages 956--976, 2025}
+	{https://doi.org/10.1109/SaTML64287.2025.00058}
+	{53/180 = 29.4\%}% 53/180
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{2024}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+
+\labelc{NeurIPS:24}
+\confentry
+	{69}
+	{\student{Jacob K.~Christopher}, Stephen Baek, {\bf Ferdinando Fioretto}}
+  	{Constrained Synthesis with Projected Diffusion Models}
+  	{\procNeurIPS, 2024}
+	{https://arxiv.org/abs/2402.03559}
+	{25.8\%}
+&	\hspace{4pt} \faAngleRight\, Also appeared in [w27,w29] at \venue{NeurIPS}, 2024. 
+	\hspace{4pt} \textcolor{purple}{\faTrophy {\bf [Oral]}} 
+	(6\% of the accepted papers (39\% acceptance rate)).\\[0.5em]
+	% Also appeared in the AI+ORMS 2025 Bridge program and several other workshops.
+
+\labelc{CDC:24}
+\confentry
+	{68}
+	{[$c$] Ethan King, \student{James Kotary}, {\bf Ferdinando Fioretto}, Jan Drgona}
+	{Metric Learning to Accelerate Convergence of Operator Splitting Methods for Differentiable Parametric Programming}
+	{\venue{63rd IEEE Conference on Decision and Control (CDC)}, 2024}
+	{https://arxiv.org/abs/2404.00882}
+	{56.7\%}
+
+\labelc{ECAI:24}
+\confentry
+	{67}
+	{\student{James Kotary}, \student{Vincenzo Di Vito}, \student{Jacob K.~Christopher}, Pascal Van Hentenryck, {\bf Ferdinando Fioretto}}
+	{Learning Joint Models of Prediction and Optimization}
+  	{\procECAI, pages 2476--2483, 2024}
+  	{https://doi.org/10.3233/FAIA240775}
+  	{23.3\%} % 2,344 submissions and accepted 547
+
+\labelc{ICML:24a}
+\confentry
+	{66}
+	{\student{Sree Harsha Nelaturu}, \student{Nishaanth Kanna Ravichandran}, \student{Cuong Tran}, Sara Hooker, {\bf Ferdinando Fioretto}}
+	{On The Fairness Impacts of Hardware Selection in Machine Learning}	
+	{\procICML, 2024}
+	{https://arxiv.org/abs/2312.03886}
+	{27.5\%}
+
+\labelc{ICML:24b}
+\confentry
+	{65}
+	{\student{Saswat Das}, Marco Romanelli, {\bf Ferdinando Fioretto}}
+	{Disparate Impact on Group Accuracy of Linearization for Private Inference}
+	{\procICML, 2024}
+	{https://arxiv.org/abs/2402.03629}
+	{27.5\%}
+
+\labelc{UAI:24}
+\confentry
+	{64}
+	{\student{My H.~Dinh}, \student{James Kotary}, {\bf Ferdinando Fioretto}}
+	{End-to-End Learning for Fair Multiobjective Optimization Under Uncertainty}
+	{\procUAI, 2024}
+	{https://arxiv.org/abs/2402.07772}
+	{27.0\%}
+
+\labelc{IJCAI:24}
+\confentry
+	{63}%{ArXiv}
+	{\student{Cuong Tran}, Keyu Zhu, Pascal Van Hentenryck, {\bf Ferdinando Fioretto}}
+	{On the Effects of Fairness to Adversarial Vulnerability}
+	{\procIJCAI, pages 521--529, 2024}
+	{https://www.ijcai.org/proceedings/2024/58}
+	{13.9\%}
+
+\labelc{FAccT:24}
+\confentry
+	{62}
+	{\student{My H.~Dinh}, \student{James Kotary}, {\bf Ferdinando Fioretto}}
+	{Learning Fair Ranking Policies via Differentiable Optimization of Ordered Weighted Averages}
+	{\procFAccT, 2024}
+	{https://arxiv.org/abs/2402.05252}
+	{24.3\%}
+
+\labelc{AAAI:24}
+\confentry
+	{61}
+	{[c] \student{Saswat Das}, Keyu Zhu, Christine Task, Pascal Van Hentenryck, {\bf Ferdinando Fioretto}}
+  	{Finding $\epsilon$ and $\delta$ of Traditional Disclosure Control Systems}
+	{\procAAAI, 2024}
+	{https://doi.org/10.1609/aaai.v38i20.30204}
+	{23.75\%}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{2023}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+
+\labelc{NeurIPS:23a}
+\confentry
+	{60}
+	{\student{Cuong Tran} and {\bf Ferdinando Fioretto}}
+	{Data Minimization at Inference Time}
+	{\procNeurIPS, 2023}
+	{https://arxiv.org/abs/2305.17593}
+	{23.0\%}
+
+\labelc{NeurIPS:23b}
+\confentry
+	{59}
+ 	{Vladimir Dvorkin and {\bf Ferdinando Fioretto}}
+  	{Price-Aware Deep Learning for Electricity Markets}
+  	{\venue{Tackling Climate Change with Machine Learning, at NeurIPS}, 2023}
+  	{https://arXiv.org/abs/2308.01436}
+  	{35.0\%}
+
+\labelc{IJCAI:23a}
+\confentry 
+	{58} %{IJCAI}
+	{\student{James Kotary}, \student{My H.~Dinh}, {\bf Ferdinando Fioretto}}
+	{Backpropagation of Unrolled Solvers with Folded Optimization}
+	{\procIJCAI, pages 1963--1970, 2023}
+	{https://doi.org/10.24963/ijcai.2023/218}
+	{15.0\%}
+
+\labelc{IJCAI:23b}
+\confentry
+    {57} %{IJCAI}
+	{\student{James Kotary}, \student{Vincenzo Di Vito}, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+	{SF-PATE: Scalable, Fair, and Private Aggregation of Teacher Ensembles}
+    {\procIJCAI, 2023}
+	{https://arxiv.org/abs/2204.05157}
+    {15.0\%}
+
+\labelc{IJCAI:23c}
+\confentry
+    {56} %{IJCAI}
+	{\student{James Kotary}, \student{Vincenzo Di Vito}, {\bf Ferdinando Fioretto}}
+	{Differentiable Model Selection for Ensemble Learning}
+    {\procIJCAI, pages 1954--1962, 2023}
+	{https://doi.org/10.24963/ijcai.2023/217}
+    {15.0\%}
+
+\labelc{IJCAI:23d}
+\confentry
+    {55} %{IJCAI}
+	{\student{Cuong Tran}, {\bf Ferdinando Fioretto}}
+	{On the Fairness Impacts of Private Ensembles Models}
+    {\procIJCAI, 2023}
+	{http://arxiv.org/abs/2109.08630}
+    {15.0\%}
+
+\labelc{PES:23a}
+\confentry
+	{54} %{PES}
+	{[c] Terrence W.K. Mak, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+	{Load Encoding for Learning AC-OPF}
+	{Proceedings of the \venue{IEEE PES General Meeting (PES)}, 2023}
+	{https://arxiv.org/abs/2101.03973}
+	{Unknown}
+
+\labelc{PES:23b}
+\confentry
+	{53}
+	{[c] \student{My H.~Dinh}, {\bf Ferdinando Fioretto}, Mostafa Mohammadian, Kyri Baker}
+	{An Analysis of the Reliability of AC Optimal Power Flow Deep Learning Proxies}
+	{\venue{IEEE PES Innovative Smart Grid Technologies}, 2023}
+	{https://arxiv.org/abs/2111.11168}
+	{unknown}
+
+\labelc{AAMAS:23}
+\confentry
+    {52} %{AAMAS}
+	{\student{James Kotary}, \student{Vincenzo Di Vito}, {\bf Ferdinando Fioretto}}
+	{End-to-End Optimization and Learning for Multiagent Ensembles}
+    {\procAAMAS, 2023}
+	{http://arxiv.org/abs/2211.00251}
+    {40.0\%}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{2022}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+
+\labelc{NeurIPS:22}
+\confentryAwd
+	{51} %{NeurIPS}
+	{\student{Cuong Tran}, {\bf Ferdinando Fioretto}, Jung-Eun Kim, \student{Rakshit Naidu}}
+	{Pruning has a disparate impact on model accuracy}
+	{\procNeurIPS, 2022}
+	{http://arxiv.org/abs/2205.13574}
+	{25.6\%}
+	{[Spotlight]}
+	{($\sim$3\% of all paper submissions.)} % (10,411, in 2022)
+
+\labelc{IJCAI:22a}
+\confentry
+	{50} %{IJCAI}
+	{[c] Keyu Zhu, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+	{Post-processing of Differentially Private Data: A Fairness Perspective}
+	{\procIJCAI, 2022}
+	{http://arxiv.org/abs/2202.09425}	
+	{15.0\%}
+
+\labelc{IJCAI:22b}
+\confentry
+	{49} %{IJCAI}
+	{[c] {\bf Ferdinando Fioretto}, \student{Cuong Tran}, Keyu Zhu, Pascal Van Hentenryck}
+	{Differential Privacy and Fairness in Decisions and Learning Tasks: A Survey}
+	{\procIJCAI, 2022}
+	{http://arxiv.org/abs/2202.08187}	
+	{18.0\% (survey track)}
+
+\labelc{IJCAI:22c}
+\confentryAwd
+	{48} %{IJCAI}
+	{{\bf Ferdinando Fioretto}}
+	{Integrating Machine Learning and Optimization to Boost Decision Making}
+	{\procIJCAI, 2022}
+	{https://www.ijcai.org/proceedings/2022/815}	
+	{Invited}
+	{[Early Career Spotlight]}
+	{(Accompanying paper.)}
+
+\labelc{WWW:22}
+\confentry
+	{47} %{WWW}
+	{[c] \student{James Kotary}, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Ziwei Zhu}
+	{End-to-end Learning for Fair Ranking Systems}
+	{\procWWW, 2022}
+	{http://arxiv.org/abs/2111.10723}	
+	{17.0\%}
+
+\labelc{AAAI:22}	
+\confentry
+	{46} %{AAAI} 
+	{[c] \student{James Kotary}, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+	{Fast Approximations for Job Shop Scheduling: A Lagrangian Dual Deep Learning Method}
+	{\procAAAI, 2022}
+	{http://arxiv.org/abs/2110.06365}
+	{15.0\%}
+
+\labelc{PMAPS:22a}
+\confentry
+	{45} %{PMAPS}
+	{Lesia Mitridati, Emma Romei, Gabriela Hug, {\bf Ferdinando Fioretto}}
+	{Differentially-Private Heat and Electricity Markets Coordination}
+	{\procPMAPS, 2022}
+	{https://arxiv.org/abs/2201.10634}
+	{Unknown}
+
+\labelc{PMAPS:22b}
+\confentry
+	{44} %{PMAPS}
+	{[c] Mostafa Mohammadian, Kyri Baker, \student{My H.~Dinh}, {\bf Ferdinando Fioretto}}
+	{Learning Solutions for Intertemporal Power Systems Optimization with Recurrent Neural Networks}
+	{\procPMAPS, 2022}
+	{https://ieeexplore.ieee.org/document/9810638}
+	{Unknown}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{2021}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+
+\labelc{NeurIPS:21a}
+\confentry 
+	{43} %{NeurIPS}
+	{\student{Cuong Tran}, \student{My H.~Dinh}, {\bf Ferdinando Fioretto}}
+	{Differentially Private Empirical Risk Minimization under the Fairness Lens}
+	{\procNeurIPS, 2021}
+	{https://arxiv.org/pdf/2106.02674.pdf}
+	{26.0\%} % 9122
+
+\labelc{NeurIPS:21b}
+\confentry 
+	{42} %{NeurIPS}
+	{\student{James Kotary}, [c] {\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+	{Learning Hard Optimization Problems: A Data Generation Perspective}
+	{\procNeurIPS, 2021}
+	{https://arxiv.org/pdf/2106.02674.pdf}
+	{26.0\%} % 9122
+
+\labelc{IJCAI:21a}
+\confentryAwd 
+	{41} %{IJCAI}
+	{[c] \student{Cuong Tran}, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, \student{Zhiyan Yao}}
+	{Decision Making with Differential Privacy under the Fairness Lens}
+	{\procIJCAI, 560--566, 2021}
+	{https://www.ijcai.org/proceedings/2021/78}
+	{13.9\%} %4,204/587
+	{[Winner of the 2022 Caspar Bowden PET Award]}
+	{(Selected among all papers about Privacy Enhancing Technologies published in international conferences between 2020--2022.)}
+
+\labelc{IJCAI:21b}
+\confentry 
+	{40} %{IJCAI}
+	{[c] \student{James Kotary}, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Bryan Wilder}
+	{End-to-End Constrained Optimization Learning: A Survey}
+	{\procIJCAI, 4475--4482, 2021}
+	{https://www.ijcai.org/proceedings/2021/610}
+	{30.1\%}
+
+\labelc{AAAI:21a}
+\confentry 
+	{39} %{AAAI}
+	{Keyu Zhu, Pascal Van Hentenryck, {\bf Ferdinando Fioretto}}
+	{Bias and Variance of Post-processing in Differential Privacy}
+	{\procAAAI, 11177--11184, 2021}
+	{https://ojs.aaai.org/index.php/AAAI/article/view/17333}
+    {21.0\%} %  7,911/1,692
+
+\labelc{AAAI:21b}
+\confentry 
+	{38} %{AAAI}
+	{\student{Cuong Tran}, [c] {\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+	{Differentially Private and Fair Deep Learning: A Lagrangian Dual Approach}
+	{\procAAAI, 9932--9939, 2021}
+	{https://ojs.aaai.org/index.php/AAAI/article/view/17193}
+    {21.0\%} %  7,911/1,692
+
+\labelc{AAMAS:21}
+\confentry
+    {37} %{AAMAS}
+    {\student{Anudit Nagar}, \student{Cuong Tran}, {\bf Ferdinando Fioretto}}
+    {Privacy-Preserving and Accountable Multi-agent Learning}
+    {\procAAMAS, 1605--1606, 2021}
+    {https://dl.acm.org/doi/10.5555/3463952.3464174}
+    {40.0\%}
+
+\labelc{CP:21}
+\confentry
+	{36} %{CP}
+	{\bf Ferdinando Fioretto}
+	{Constrained-based Differential Privacy}
+	{\procCP, 1868--8969, 2021}
+	{https://drops.dagstuhl.de/opus/volltexte/2021/15293/}
+	{Invited}
+
+\labelc{PowerTech:21}	
+\confentry 
+	{35} %{PowerTech}
+	{[c] Vladimir~Dvorkin, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Jalal~Kazempour, Pierre~Pinson}
+	{Differentially Private Optimal Power Flow for Distribution Grids}
+	{\venue{IEEE PowerTech}, 2021}
+	{https://ieeexplore.ieee.org/document/9226144}
+	{Unknown} %4,204/587
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{2020}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+\labelc{ECML:20}	
+\confentry
+		{34} %{ECML}
+		{[c] {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Terrence W.K. Mak, \student{Cuong Tran}, Federico Baldo, Michele Lombardi} 
+		{A Lagrangian Dual Framework for Deep Neural Networks with Constraints}
+		{\procECML, 18--135, 2020}
+		{https://arxiv.org/abs/2001.09394}
+		{19.0\%}
+
+\labelc{IJCAI:20a}	
+	\confentry
+		{33} %{IJCAI}
+		{[c] {\bf Ferdinando Fioretto}, Lesia Mitridati, Pascal Van Hentenryck}
+		{Differential Privacy for Stackelberg Games}
+		{\procIJCAI, 3480--3486, 2020}
+		{https://www.ijcai.org/proceedings/2020/0481.pdf}
+	    {12.6\%}
+
+\labelc{IJCAI:20b}	
+\confentryAwd
+		{32} %{IJCAI}
+		{{\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+		{OptStream: Releasing Time Series Privately}
+		{\procIJCAI, 5135--5139, 2020}
+	    {https://www.ijcai.org/proceedings/2020/722}
+		{[Invited to the IJCAI journal track]}
+		{(selected papers only.)}{}
+	
+\labelc{PSCC:20}	
+	\confentry
+		{31} %{PSCC}
+		{[c] Terrence W.K.~Mak, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+		{Privacy-Preserving Obfuscation for Distributed Power Systems}
+		{\procPSCC, 2020}
+		{https://arxiv.org/abs/1910.04250}
+	    {20.5\%} %  7,737/1591
+
+\labelc{AAAI:20}	
+\confentry
+		{30} %{AAAI}
+		{{\bf Ferdinando Fioretto}, Terrence W.K.~Mak, Pascal Van Hentenryck}
+		{Predicting AC Optimal Power Flows: Combining Deep Learning and Lagrangian Dual Methods}
+	  	{\procAAAI, pages 630--637, 2020}
+	  	{https://ojs.aaai.org/index.php/AAAI/article/view/5403}
+	    {20.6\%} %  7,737/1591
+
+\labelc{PRIMA:20}	
+	\confentry
+		{29} %{PRIMA}
+	    {Atena Tabakhi, William Yeoh, {\bf Ferdinando Fioretto}}
+	    {The Smart Appliance Scheduling Problem: A Bayesian Optimization Approach}
+	    {\procPRIMA, 100--115, 2020}
+	    {https://link.springer.com/chapter/10.1007\%2F978-3-030-69322-0\_7}
+	    {38.0\%} % 19/50
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{2019}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+\labelc{AAMAS:19}	
+	\confentry
+		{28} %{AAMAS}
+		{{\bf Ferdinando Fioretto}, Pascal Van~Hentenryck}
+		{Privacy-Preserving Federated Data Sharing}
+	  	{\procAAMAS, pages 638--646, 2019}
+	  	{https://dl.acm.org/doi/abs/10.5555/3306127.3331750}
+		{24.0\%} % 189/781
+
+\labelc{IJCAI:19}
+	\confentry
+		{27} %{IJCAI}
+		{{\bf Ferdinando Fioretto}, Terrence W.K.~Mak, Pascal Van Hentenryck}
+		{Privacy-Preserving Obfuscation of Critical Infrastructure Networks}
+	  	{\procIJCAI, pages 1086--1092, 2019}
+	  	{https://www.ijcai.org/proceedings/2019/0152.pdf}
+	    {17.9\%} %  4,752/850
+
+\labelc{CP:19}
+	\confentryAwd
+		{26} %{CP}
+		{{\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+		%\href{https://web.ecs.syr.edu/~ffiorett/files/papers/cp19.pdf}
+		{Differential Privacy of Hierarchical Census Data: An Optimization Approach} 
+		{\procCP, pages 639--655, 2019}
+		{https://link.springer.com/chapter/10.1007/978-3-030-30048-7\_37}
+		{37.0\%}
+		{[Invited to Constraint journal]}
+		{(selected papers -- declined.)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{2018}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+\labelc{PRIMA:18}	
+\confentry 
+		{25} %{PRIMA}
+		{{\bf Ferdinando Fioretto}, Hong Xu, Sven Koenig, TK Satish Kumar}
+	 	{Solving Multiagent Constraint Optimization Problems on the Constraint Composite Graph}
+		{\procPRIMA, pages 106--122, 2018}
+		{https://link.springer.com/chapter/10.1007/978-3-030-03098-8\_7}
+	    {26.2\%} % 27/103
+
+\labelc{AAMAS:18}
+	\confentry
+		{24} %{AAMAS}
+	  	{{\bf Ferdinando Fioretto}, Chansoo Lee, Pascal Van Hentenryck}
+	  	{Constrained-based Differential Privacy for Private Mobility} 
+	  	{\procAAMAS, pages 1405--1413, 2018}
+	  	{https://dl.acm.org/doi/abs/10.5555/3237383.3237910}
+	    {25.2\%} % 151/597
+
+\labelc{CP:18}
+	\confentry 
+		{23} %{CP}
+		{Khoi Hoang, {\bf Ferdinando Fioretto}, William Yeoh, Enrico Pontelli, Roie Zivan}
+		{A Large Neighboring Search Schema for Multi-Agent Optimization}
+		{\procCP, pages 688--706, 2018}
+		{https://link.springer.com/chapter/10.1007/978-3-319-98334-9\_44}
+	    {33.0\%} % 3/9 (in this track)
+
+\labelc{CPAIOR:18}
+	\confentry 
+		{22} %{CPAIOR}
+		{{\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+		{Constrained-based Differential Privacy: Releasing Optimal Power Flow Benchmarks Privately} 
+		{\procCPAIOR, pages 215--231, 2018}
+		{https://link.springer.com/chapter/10.1007/978-3-319-93031-2\_15}
+	    {48.0\%}
+
+\labelc{ISIAM:18}
+	\confentry
+		{21} %{ISIAM}
+		{{\bf Ferdinando Fioretto}, Hong Xu, Sven Koenig, TK Satish Kumar}
+		{Constraint Composite Graph-Based Lifted Message Passing for Distributed Constraint Optimization Problems}
+		{\procISIAM, 2018}
+		{https://speakerdeck.com/xuphys/constraint-composite-graph-based-lifted-message-passing-for-distributed-constraint-optimization-problems}
+		{Unknown}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{2017}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+\labelc{AAMAS:17a}
+\confentry 
+		{20} %{AAMAS}
+		{{\bf Ferdinando Fioretto}, William Yeoh, Enrico Pontelli, Ye Ma, Satishkumar J.~Ranade}
+		{A Distributed Constraint Optimization (DCOP) Approach to the Economic Dispatch with Demand Response}
+		{\procAAMAS, pages  999--1007, 2017}
+		{https://dl.acm.org/doi/10.5555/3091125.3091267}
+		{24.9\%}%{\it 137/550 = 25\%}.
+
+\labelc{AAMAS:17b}
+	\confentry 
+		{19} %{AAMAS}
+		{{\bf Ferdinando Fioretto},  William Yeoh, Enrico Pontelli}
+		{A Multiagent System Approach to Scheduling Devices in Smart Homes}
+		{\procAAMAS, pages 981--989, 2017} 
+		{https://dl.acm.org/doi/10.5555/3091125.3091265}
+		{24.9\%}%{\it 137/550 = 25\%}
+
+\labelc{AAMAS:17c}
+	\confentry
+		{18} %{AAMAS} 
+		{Khoi Hoang, Ping Hou, {\bf Ferdinando Fioretto}, Makoto Yokoo, William Yeoh, Roie Zivan}
+		{Infinite-Horizon Proactive Dynamic DCOPs}
+		{\procAAMAS, pages 212--220, 2017}
+		{https://dl.acm.org/doi/10.5555/3091125.3091160}
+		{24.9\%}%{\it 137/550 = 25\%}.
+
+\labelc{CP:17}
+	\confentry 
+		{17} %{CP}
+		{Atena M.~Tabakhi, Tiep Le, {\bf Ferdinando Fioretto}, William Yeoh}
+		{Preference Elicitation for DCOPs}
+		{\procCP, pages 278--296, 2017}
+		{https://link.springer.com/chapter/10.1007/978-3-319-66158-2\_18}
+		{43.0\%}%{\it 50+4/(137+17) = 25\%}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%{\nemph{$\leq$2016}}& \nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+\labelc{AAMAS:16a}
+\confentry 
+		{16} %{AAMAS}
+		{Khoi D.~Hoang, {\bf Ferdinando Fioretto}, Ping Hou, Makoto Yokoo, William Yeoh, Roie Zivan}
+		{Proactive Dynamic Distributed Constraint Optimization} 
+		{\procAAMAS, pages 597--605, 2016}
+		{https://www.ifaamas.org/Proceedings/aamas2016/pdfs/p597.pdf}
+		{24.9\%}%{\it 137/550 = 25\%}.
+
+\labelc{AAMAS:16b}
+\confentry 
+		{15} %{AAMAS}
+		{Tiep Le, {\bf Ferdinando Fioretto}, William Yeoh, Enrico Pontelli, Tran Cao Son} 
+		{ER-DCOPs: A Framework for Distributed Constraint Optimization Problems With Uncertainty} 
+		{\procAAMAS,	pages 606--614, 2016}
+		{https://dl.acm.org/doi/10.5555/2936924.2937014}
+		{24.9\%}%{\it 137/550 = 25\%}.
+
+\labelc{AAAI:16}
+\confentry 
+		{14} %{AAAI}
+		{{\bf Ferdinando Fioretto}, William Yeoh, Enrico Pontelli}
+		{Multi-Variable Agent Decompositions for DCOPs}
+		{\procAAAI, pages 2480--2486, 2016}
+		{https://dl.acm.org/doi/10.5555/3016100.3016246}
+		{25.7\%}%{\it 549/2132 = 26\%}.
+
+\labelc{CP:16}
+\confentry
+		{13} %{CP} 
+		{{\bf Ferdinando Fioretto}, William Yeoh, Enrico Pontelli}
+		{A Dynamic Programming-Based MCMC Framework for Solving DCOPs with GPUs}
+		{\procCP, pages 813--831,	2016}
+		{https://link.springer.com/chapter/10.1007/978-3-319-44953-1\_51}
+		{35.0\%}%{\it 50+4/(137+17) = 34\%}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%{\nemph{2015}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+\labelc{CP:15}
+\confentry
+		{12} %{CP}
+		{{\bf Ferdinando Fioretto}, Tiep Le, Enrico Pontelli, William Yeoh, Tran Cao Son}
+		{Exploiting GPUs in Solving (Distributed) Constraint Optimization Problems with Dynamic Programming}
+		{\procCP, pages 121--139, 2015}
+		{https://dl.acm.org/doi/10.5555/3102787.3102797}
+		{48.7\%}%{\it  39/80 = 49\%}.
+
+\labelc{AAMAS:15a}
+\confentry
+		{11} %{AAMAS}
+		{{\bf Ferdinando Fioretto}, Federico Campeotto, Agostino Dovier, Enrico Pontelli, William Yeoh}
+		{Large Neighborhood Search with Quality Guarantees for Distributed Constraint Optimization Problems}
+		{\procAAMAS, pages 1835--1836, 2015}
+		{https://dl.acm.org/doi/10.5555/2772879.2773461}
+		{46.0\%}
+
+\labelc{AAMAS:15b}
+\confentry
+		{10} %{AAMAS}
+		{{\bf Ferdinando Fioretto}, William Yeoh, Enrico Pontelli}
+		{Multi-Variable Agents Decomposition for DCOPs to Exploit Multi-Level Parallelism}
+		{\procAAMAS, pages 1823--1824, 2015}
+		{https://dl.acm.org/doi/10.5555/2772879.2773455}
+		{46.0\%}
+
+\labelc{AAMAS:15c}
+\confentry
+		{9} %{AAMAS}
+		{{\bf Ferdinando Fioretto}}
+		{Exploiting the Structure of Distributed Constraint Optimization Problems} 
+		{\procAAMAS, pages 2007--2008, 2015}
+		{https://dl.acm.org/doi/10.5555/2772879.2773549}
+		{Unknown}
+
+\labelc{AAAI:15}
+\confentry
+		{8} %{AAAI}
+		{{\bf Ferdinando Fioretto}} 
+		{Exploiting the Structure of Distributed Constraint Optimization Problems}
+		{\procAAAI,  pages 4233--4234, 2015}
+		{https://www.aaai.org/ocs/index.php/AAAI/AAAI15/paper/view/9293}
+		{Unknown}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%{\nemph{$\leq$2014}}&\nemph{\rule{0.5\linewidth}{0.5pt}}\\[1em]
+\labelc{ECAI:14}
+	\confentry 
+		{7} %{ECAI}
+		{($\alpha$-$\beta$) 
+		Federico Campeotto, Agostino Dovier, {\bf Ferdinando Fioretto}, Enrico Pontelli}
+		{A GPU Implementation of Large Neighborhood Search for Solving Constraint Optimization Problems} 
+		{\procECAI, pages 189--194, 2014}
+		{https://dl.acm.org/doi/10.5555/3006652.3006685}
+		{28.0\%}
+
+\labelc{CP:14}
+	\confentry
+		{6} %{CP}
+		{{\bf Ferdinando Fioretto}, Tiep Le, William Yeoh, Enrico Pontelli, Tran Cao Son}
+		{Improving DPOP with Branch Consistency for Solving Distributed Constraint Optimization Problems}
+		{\procCP, pages 307--323, 2014}
+		{https://link.springer.com/chapter/10.1007\%2F978-3-319-10428-7\_24}
+		{49.8\%}
+
+\labelc{PADL:14}
+	\confentry
+		{5} %{PADL}
+		{($\alpha$-$\beta$) 
+		Federico Campeotto, Alessandro Dal Pal\`{u}, Agostino Dovier, {\bf Ferdinando Fioretto}, Enrico Pontelli}
+		{Exploring the Use of GPUs in Constraint Solving}
+		{\procPADL, pages 152--167, 2014}
+		{https://link.springer.com/chapter/10.1007\%2F978-3-319-04132-2\_11}
+		{55.0\%}
+
+\labelc{AAMAS:14}
+	\confentry 
+		{4} %{AAMAS}
+		{{\bf Ferdinando Fioretto}, Federico Campeotto, Luca Da Rin Fioretto, William Yeoh, Enrico Pontelli} 
+		{GD-Gibbs: A GPU-based Sampling Algorithm for Solving Distributed Constraint Optimization Problems} %(Extended Abstract)". 
+		{\procAAMAS, pages 1339--1340, 2014}
+		{https://dl.acm.org/doi/10.5555/2615731.2617462}
+		{46.0\%}
+
+\labelc{CMSB:13}
+	\confentryAwd
+		{3} %{CMSB}
+		{{\bf Ferdinando Fioretto}, Enrico Pontelli} 
+		{Constraint Programming in Community-based Gene Regulatory Network Inference} 
+		{\procCMSB, pages 135--149, 2013}
+		{https://link.springer.com/chapter/10.1007\%2F978-3-642-40708-6\_11}
+		{55.0\%}
+		{[Best Student Paper Award]}{}
+
+\labelc{CP:12}
+	\confentry 
+		{2} %{CP}
+		{($\alpha$-$\beta$) 
+		Federico Campeotto, Alessandro Dal Pal\`{u}, Agostino Dovier, {\bf Ferdinando Fioretto}, Enrico Pontelli}
+		{A Filtering Technique for Fragment Assembly-based Proteins Loop Modeling with Constraints} 
+		{\procCP, pages 850--866, 2012}
+		{https://link.springer.com/chapter/10.1007\%2F978-3-642-33558-7\_61}
+		{36.0\%}
+
+\labelc{Neurscience:11}
+	\confentry
+		{1} % {Neuroscience}
+		{Michael R. Best, {\bf Ferdinando Fioretto}, Alessandro Dal Pal\`{u}, Enrico Pontelli, Tran Son, TuShun R. Powers, Elba E. Serrano}
+		{The role of secondary and tertiary structure prediction in determining the function of novel genes found in Xenopus Leavis}
+		{\venue{Neuroscience}, 2011, (518.20/ZZ45)}{~}
+		{Unknown}
+\end{publicationlist}
+
+
+\subsectionTitle{Journals}
+\begin{publicationlist}{journals}
+
+% Acceptance confirmed by Kyusang Lee on October 8, 2026 (email 1a11cc18853f603b).
+% Title and author order: https://idslab.korea.ac.kr/publications/journals
+\journalentry
+    {18}
+    {Byungjoon Bae, Seokho Kim, Inbo Sim, Su Bin Choi, Nicola Bezzo, Junseok Heo, Inhee Lee, Tariq Iqbal, Seokhyun Chung, {\bf Ferdinando Fioretto}, Jaeha Kung, Seunghoon Hong, Kyusang Lee}
+    {Embodied edge computing for real-time perception in physical AI}
+    {\venue{Nature Reviews Computing}, accepted for publication, 2026}
+    {https://idslab.korea.ac.kr/publications/journals}
+
+	\journalentryIF
+	{17}
+	{\student{Vincenzo Di Vito}, Kaarthik Sundar, {\bf Ferdinando Fioretto}, Deepjyoti Deka}
+	{Stability-Constrained AC Optimal Power Flow--A Gaussian Process-Based Approach}
+	{\venue{Sustainable Energy, Grids and Networks}, 46, article 102300, 2026}
+	{https://doi.org/10.1016/j.segan.2026.102300}
+	{5.6}
+
+	\journalentryIF
+	{16}
+	{\student{Vincenzo Di Vito}, Mostafa Mohammadian, Kyri Baker, {\bf Ferdinando Fioretto}}
+    {Learning to Optimize meets Neural-ODE: Real-Time, Stability-Constrained AC OPF}
+    {\venue{Electric Power Systems Research}, 258, article 113071, 2026}
+	{https://doi.org/10.1016/j.epsr.2026.113071}
+	{4.2}
+
+	\journalentryIF
+	{15} %{IEEE-TSG} 
+	{Shuyi Chen, {\bf Ferdinando Fioretto}, Feng Qiu, Shixiang Zhu}
+	{Global-Decision-Focused Neural ODEs for Proactive Grid Resilience Management}
+	{\TSG, 2026}
+	{https://ieeexplore.ieee.org/document/11297004}
+	{9.8}
+
+	\journalentryIF
+	{14}
+	{Jayanta Mandi, \student{James Kotary}, Senne Berden, Maxime Mulamba, Victor Bucarey, Tias Guns, {\bf Ferdinando Fioretto}} 
+	{Decision-Focused Learning: Foundations, State of the Art, Benchmark and Future Opportunities}
+	{\JAIR, 80, pages 1623--1701, 2024}
+	{https://www.jair.org/index.php/jair/article/view/15320}
+	{4.6}
+
+	\journalentryIF
+	{13}
+	{Mostafa Mohammadian, Kyri Baker, \textbf{Ferdinando Fioretto}}
+	{Gradient-Enhanced Physics-Informed Neural Networks for Power Systems Operational Support}
+	{Electric Power Systems Research (223), pages 109551, 2023}
+	{https://www.sciencedirect.com/science/article/abs/pii/S0378779623004406}
+	{3.3}
+
+	\journalentryIF
+	{12} %{JAIR}
+	{Khoi D.~Hoang, \textbf{Ferdinando Fioretto}, Ping Hou, William Yeoh, Makoto Yokoo, Roie Zivan}
+	{Proactive Dynamic Distributed Constraint Optimization Problems}
+	{\JAIR, (73), pages 179-225, 2022}
+	{https://www.jair.org/index.php/jair/article/view/13499}
+	{4.6}
+
+	\journalentryIF
+	{11} %{AIJ}
+	{\textbf{Ferdinando Fioretto}, Pascal Van Hentenryck, Keyu Zhu}
+	{Differential Privacy of Hierarchical Census Data: An Optimization Approach}
+	{\AIJ, (296), pages 103475, 2021}
+	{https://www.sciencedirect.com/science/article/pii/S0004370221000266}
+	{14.9}
+
+	\journalentryIFAwd
+	{10} %{IEEE-TPS}
+	{Vladimir Dvorkin, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Pierre Pinson, Jalal Kazempour}
+	{Differentially Private Optimal Power Flow for Distribution Grids}
+	{\TPS, 36(3), pages 2186--2196, 2021}
+	{https://ieeexplore.ieee.org/document/9226144}
+	{6.5}
+	{[Best IEEE TPS paper award]}
+	{(Given to 8 out of all TPS papers published in 2019--2021.)}
+	
+	\journalentryIF
+	{9} %{IEEE-TSG} 
+	{{\bf Ferdinando Fioretto}, Terrence W.K.~Mak, Pascal Van Hentenryck}
+	{Differential Privacy for Power Grid Obfuscation}
+	{\TSG, 11(2), pages 1356--1366, 2020}
+	{https://ieeexplore.ieee.org/document/8809257}
+	{8.6}
+
+	\journalentryIFAwd
+	{8}	%{IEEE-TPS}
+	{Terrence W.K.~Mak, {\bf Ferdinando Fioretto}, \student{Lyndon Shi}, Pascal Van Hentenryck}
+	{Privacy-Preserving Power System Obfuscation: A Bilevel Optimization Approach}
+	{\TPS, 35(2), pages 1627--1637, 2020}
+	{https://ieeexplore.ieee.org/document/8854890}
+	{6.5}
+	{[Best IEEE TPS paper award]}
+	{Given to 7 out of all TPS papers published in 2018--2020).}
+
+	\journalentryIFAwd
+	{7}	%{JAIR}
+	{{\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+	{OptStream: Releasing Time Series Privately}
+	{\JAIR, (65) pages 423--456, 2019}
+	{https://www.jair.org/index.php/jair/article/view/11583}
+	{4.6}
+	{[Invited to IJCAI 2020 journal track]}
+	{}
+	
+	\journalentryIFAwd
+	{6}	%{IA}
+	{{\bf Ferdinando Fioretto}, Agostino Dovier, Enrico Pontelli}
+	{Distributed Multi-Agent Optimization for Smart Grids and Home Automation}
+	{\venue{Intelligenza Artificiale (IA)},  12 (2), pages: 67--87, 2019}
+	{https://content.iospress.com/articles/intelligenza-artificiale/ia180037}
+	{1.9}
+	{[Best 2018 Thesis in Artificial Intelligence (AI*IA)]}
+	{(Accompanying paper.)}
+
+	\journalentryIF
+	{5}	%{JAIR}
+	{{\bf Ferdinando Fioretto}, Enrico Pontelli, William Yeoh}
+	{Distributed Constraint Optimization Problems and Applications: A Survey}
+	{\JAIR, 61, pages 623--698, 2018} 
+	{https://arxiv.org/abs/1602.06347}
+	{4.6}
+
+
+	
+
+	
+\journalentry
+	{4}	%{AI Matters}
+	{{\bf Ferdinando Fioretto}, William Yeoh}
+	{AI Buzzwords Explained: Distributed Constraint Optimization Problems}
+	{\venue{AI Matters}, 3 (4), pages 8--13, 2018}
+	{https://sigai.acm.org/static/aimatters/3-4/AIMatters-3-4-04-Fioretto.pdf}
+	
+
+	\journalentryIF
+	{3}	%{Constraints}
+	{{\bf Ferdinando Fioretto}, Enrico Pontelli, William Yeoh, Rina Dechter}
+	{Accelerating Exact and Approximate Inference for (Distributed) Discrete Optimization with GPUs}
+	{\venue{Constraints}, 23 (1), pages 1--43, 2018}
+	{https://link.springer.com/article/10.1007/s10601-017-9274-1}
+	{1.8}
+
+	\journalentryIF
+	{2}	%{TOMACS}
+	{{\bf Ferdinando Fioretto}, Agostino Dovier, Enrico Pontelli}
+	{Constrained Community-based Gene Regulatory Network Inference}
+	{\venue{ACM Transactions on Modeling and Computer Simulation (TOMACS)}, 25 (2), pages 11:1--11:26, 2015}
+	{https://dl.acm.org/doi/10.1145/2688909}
+	{1.38}
+
+	\journalentryIF
+	{1}	%{JAIR}
+	{($\alpha$-$\beta$)\footnote{Author list is order alphabetically.} 
+		Federico Campeotto, Alessandro Dal Pal\`{u}, Agostino Dovier,  {\bf Ferdinando Fioretto}, Enrico Pontelli}
+	{A Constraint Solver for Flexible Protein Models}
+	{\JAIR, 48, pages 953--1000, 2013}
+	{https://www.jair.org/index.php/jair/article/view/10856}
+	{4.6}
+\end{publicationlist}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsectionTitle{Book Chapters and Editorial Articles}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{publicationlist}{chapters-editorials}
+
+\stepcounter{editorialentries}
+\journalentry
+	{10}
+	{Miriam Rateike, Awa Dieng, Jamelle Watson-Daniels, {\bf Ferdinando Fioretto}, Golnoosh Farnadi}
+	{Algorithmic Fairness Through the Lens of Metrics and Evaluation (AFME) 2024}
+	{\venue{Proceedings of Machine Learning Research}, 279, pages 1--7, 2025 (workshop report)}
+	{https://proceedings.mlr.press/v279/rateike25a.html}
+
+\stepcounter{editorialentries}
+\journalentry
+	{7}
+	{Raed Al Kontar, Tianbao Yang, {\bf Ferdinando Fioretto}, Farzad Yousefian}
+	{Editorial: Federated Distributed Learning and Analytics}
+	{{\bf IISE Transactions}, 57(7), pages 741--742, 2025}
+	{https://doi.org/10.1080/24725854.2025.2479047}
+
+\stepcounter{bookchapterentries}
+\journalentry
+	{6} %{AI Mag.}
+	{{\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Juba Ziani}
+	{Differential Privacy: Overview and Fundamental Techniques}
+	{{\bf Differential Privacy in Artificial Intelligence: From Theory to Practice}, 2025}
+	{https://arxiv.org/abs/2411.04710}
+
+\stepcounter{editorialentries}
+\journalentry
+	{9}
+	{Awa Dieng, Miriam Rateike, Golnoosh Farnadi, {\bf Ferdinando Fioretto}, Matt Kusner, Jessica Schrouff}
+	{Algorithmic Fairness through the Lens of Causality and Privacy (AFCP) 2022}
+	{\venue{Proceedings of Machine Learning Research}, 214, pages 1--6, 2023 (workshop report)}
+	{https://proceedings.mlr.press/v214/dieng23a.html}
+
+\stepcounter{editorialentries}
+\journalentry
+	{5} %{AI Mag.}
+	{{\bf Ferdinando Fioretto}, et al.} 
+	{Reports of the Workshops Held at the 2022 AAAI Conference on Artificial Intelligence}
+	{{\bf AI Magazine}, 2022}
+	{https://interactiveaimag.org/updates/reports/reports-of-the-workshops-held-at-the-2022-aaai-conference-on-artificial-intelligence/}
+
+\stepcounter{editorialentries}
+\journalentry
+	{4} %{AI Mag.}
+	{{\bf Ferdinando Fioretto}, et al.} 
+	{Reports of the Workshops Held at the 2021 AAAI Conference on Artificial Intelligence}
+	{{\bf AI Magazine}, 2021}
+	{https://interactiveaimag.org/updates/reports/reports-of-the-workshops-held-at-the-2021-aaai-conference-on-artificial-intelligence/}
+
+\stepcounter{editorialentries}
+\journalentry
+	{8}
+	{Grace Bang, Guy Barash, Ryan Beal, et al.\ (including {\bf Ferdinando Fioretto})}
+	{The Association for the Advancement of Artificial Intelligence 2020 Workshop Program}
+	{\venue{AI Magazine}, 41(4), pages 100--114, 2020 (workshop report)}
+	{https://doi.org/10.1609/aimag.v41i4.7398}
+
+\stepcounter{editorialentries}
+\journalentry
+	{11}
+	{{\bf Ferdinando Fioretto}, Enrico Pontelli}
+	{Past and present (and future) of parallel and distributed computation in (constraint) logic programming}
+	{\venue{Theory and Practice of Logic Programming}, 18(5--6), pages 722--724, 2018}
+	{https://doi.org/10.1017/S1471068418000406}
+
+\stepcounter{bookchapterentries}
+\journalentryAwd
+	{2} %{LNCS}
+	{\student{William Kluegel}, \student{Muhammad A.~Iqbal}, {\bf Ferdinando Fioretto}, William Yeoh, Enrico Pontelli}
+	{A Realistic Dataset for the Smart Home Device Scheduling Problem for DCOPs}
+	{\emph{Lecture Notes in Computer Science (LCNS)}, LNCS, volume 10643 pages 125--142, Springer, 2017}
+	{https://link.springer.com/chapter/10.1007\%2F978-3-319-71679-4\_9}
+	{Visionary Paper Award}
+	{(AAMAS workshop series)}
+
+\stepcounter{bookchapterentries}
+\journalentry
+	{1} %{LNBIP}
+	{Moinul M.P.~Chowdhury, Russell Y.~Folk, {\bf Ferdinando Fioretto}, Christopher Kiekintveld, William Yeoh}
+	{Investigation of Learning Strategies for the SPOT Broker in Power TAC}
+	{\emph{AgentMediated Electronic Commerce: Designing Trading Strategies and Mechanisms for Electronic Markets}, volume 271 of Lecture Notes in Business Information Processing, 
+	    pages 96–111, Springer, 2017}
+    {https://link.springer.com/chapter/10.1007\%2F978-3-319-54229-4\_7}
+\end{publicationlist}
+\savepublicationtotal{bookchapters}{\arabic{bookchapterentries}}
+\savepublicationtotal{editorials}{\arabic{editorialentries}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsectionTitle{Peer Reviewed Workshops}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{publicationlist}{workshops}
+
+% Title and author order: OpenReview revision notification, October 8, 2026.
+% Oral selection: workshop notification, September 30, 2026.
+% Acceptance rate: https://neurips-ai-for-chip-design-2026.github.io/
+\labelw{AI4ChipDesign:26}
+\wsentryAwdAR
+	{43}
+	{Tommaso Dreossi, Christopher M.~Bryant, Hao Liu, Nathan Mirman, Noah Kessler, Michael Frei, Kaustubh Pabba, Harish Krishnaswamy, \student{Jacob K.~Christopher}, {\bf Ferdinando Fioretto}}
+	{Constrained Diffusion for Inverse Design of Fabricable Multi-Layer RF Passives from Partial S-Parameter Specifications}
+	{\venue{AI for Chip Design Workshop -- at NeurIPS}, 2026}
+	{https://openreview.net/forum?id=kDIc133oYt}
+	{36.4\%}
+	{[Oral]}{}
+
+% Track confirmed by the September 28 decision and October 1 acknowledgment;
+% title and author order verified in the October 2 OpenReview revision notification.
+% arXiv version released November 18, 2026: https://arxiv.org/abs/2611.24641
+\labelw{AI4Mat:26}
+\wsentry
+	{42}
+	{\student{Huu Binh Ta}, Alex Morehead, N.~Benjamin Erichson, {\bf Ferdinando Fioretto}, Sandeep Madireddy}
+	{Choosing the Right Representations: Task-Aware Fusion for Multimodal Materials Language Models}
+	{\venue{AI for Accelerated Materials Design (AI4Mat) Workshop -- at NeurIPS}, Findings, Tools \& Open Challenges track, 2026}
+	{https://arxiv.org/abs/2611.24641}
+
+\labelw{UncertaiNLP:26}
+\wsentry
+	{41}
+	{Haoxuan Luo, \student{Jameson Sandler}, {\bf Ferdinando Fioretto}}
+	{From Positionwise Confidence to Prefix Scheduling: Verifier Skipping in Speculative Decoding}
+	{\venue{ACL Workshop on Uncertainty in Natural Language Processing (UncertaiNLP)}, 2026 (non-archival)}
+	{https://arxiv.org/abs/2608.14787}
+
+\labelw{LHMP:26}
+\wsentry
+	{44}
+	{Yufei Zhu, \student{Jinhao Liang}, Sven Koenig, {\bf Ferdinando Fioretto}, Martin Magnusson}
+	{Plausible and Feasible Long-Term Human Trajectory Prediction via Motion Field-Regularized Flow Matching}
+	{\venue{8th Workshop on Long-term Human Motion Prediction -- at ICRA}, 2026}
+	{https://motionpredictionicra2026.github.io/assets/proceedings/papers/LHMP26_Paper_7.pdf}
+
+\labelw{PerFM:26}
+\wsentry
+	{40}
+	{Prakhar Ganesh, Yash More, Marco Romanelli, {\bf Ferdinando Fioretto}, Golnoosh Farnadi}
+	{A Unified Framework for Prompt Privacy is Elusive and Misleading}
+	{\venue{Workshop on Personalization in the Era of Large Foundation Models -- at AAAI}, 2026}
+	{}
+
+\labelw{Biosecurity:25}
+\wsentry
+	{39}
+	{\student{Michael Cardei}, \student{Jacob K Christopher}, Thomas Hartvigsen, Bhavya Kailkhura, {\bf Ferdinando Fioretto}}
+	{Property Adherent Molecular Generation with Constrained Discrete Diffusion}
+	{\venue{Workshop on Biosecurity Safeguards for Generative AI -- at NeurIPS}, 2025}
+	{https://openreview.net/pdf?id=e7SmcN6tRZ}
+
+\labelw{MTILLM:25}
+\wsentry
+	{38}
+	{\student{Saswat Das}, \student{Jameson Sandler}, {\bf Ferdinando Fioretto}}
+	{Beyond Jailbreaking: Auditing Contextual Privacy in LLM Agents}
+	{\venue{MTI-LLM Workshop -- at NeurIPS}, 2025}
+	{https://arxiv.org/abs/2506.10171}
+
+\labelw{COML:25}
+\wsentry
+	{37}
+	{\student{Jinhao Liang}, Yixuan Sun, Anirban Samaddar, Sandeep Madireddy, {\bf Ferdinando Fioretto}}
+	{Chance-constrained Flow Matching for High-Fidelity Constraint-aware Generation}
+	{\venue{MLxOR Workshop | FPI Workshop | ComL Workshop -- at NeurIPS}, 2025}
+	{https://arxiv.org/abs/2509.25157}
+
+\labelw{AI4MAt:25}
+\wsentry
+	{36}
+	{\student{Jingyi Cui}, \student{Jacob K Christopher}, Ankita Biswas, Prasanna V.~Balachandran, {\bf Ferdinando Fioretto}}
+	{Constrained Diffusion for Accelerated Structure Relaxation of Inorganic Solids with Point Defects}
+	{\venue{AI for Accelerated Materials Design Workshop -- at NeurIPS}, 2025}
+	{https://arxiv.org/abs/2602.19153}
+	
+\labelw{AI4D3:25}
+\wsentryAwd
+	{35}
+	{\student{Michael Cardei}, \student{Jacob K Christopher}, Thomas Hartvigsen, Bhavya Kailkhura, {\bf Ferdinando Fioretto}}
+	{Constrained Molecular Generation with Discrete Diffusion for Drug Discovery}
+	{\venue{AI4D3 Workshop on AI Virtual Cells and Instruments: A New Era in Drug Discovery and Development -- at NeurIPS}, 2025}
+	{https://arxiv.org/abs/2503.09790}
+	{[Best Student Paper Award]}{}
+
+\labelw{AI4SC:25}
+\wsentry
+	{34}
+	{Shuyi Chen, {\bf Ferdinando Fioretto}, Feng Qiu, Shixiang Zhu}
+	{Global-Decision-Focused Neural ODEs for Proactive Generator Deployment and Power Grid Resilience}
+	{\venue{AI4SupplyChain  -- at KDD}, 2025}
+	{https://arxiv.org/abs/2502.18321}
+	
+\labelw{PPAI:25}
+\wsentryAwd
+	{33} 
+	{\student{Joonhyuk Ko}, Juba Ziani, \student{Saswat Das}, Matt Williams, {\bf Ferdinando Fioretto}}
+	{Fairness Issues and Mitigations in (Differentially Private) Socio-demographic Data Processes}
+	{\venue{AAAI Workshop on Privacy Preserving Artificial Intelligence  (PPAI) -- at AAAI}, 2025}
+	{https://arxiv.org/abs/2408.08471}
+	{[Oral]}{(11\% of the submitted papers.)}
+	% Also appeared in the AI+ORMS 2025 Bridge program as an oral!
+
+\labelw{colorai:25}
+\wsentryAwd
+	{32}
+	{\student{Saswat Das}, Marco Romanelli, \student{Cuong Tran}, \student{Zarreen Reza}, Bhavya Kailkhura,  {\bf Ferdinando Fioretto}}
+	{Low-rank finetuning for LLMs: A fairness perspective}
+	{\venue{AAAI CoLoRAI Workshop -- at AAAI}, 2025}
+	{https://arxiv.org/abs/2405.18572}
+	{[Best paper award]}{}
+
+\labelw{AIORDM:25a}
+\wsentryAwd
+	{31} 
+	{\student{Jinhao Liang}, \student{Jacob Christopher}, Sven Koenig, {\bf Ferdinando Fioretto}}
+	{Multi-Agent Path Finding in Continuous Spaces with Projected Diffusion Models}
+	{\venue{Combining AI and OR/MS for Better Trustworthy Decision Making -- at AAAI}, 2025}
+	{}
+	{[Oral]}{}
+	
+\labelw{ExpAI:25}
+\wsentry
+	{30}
+	{\student{Vincenzo Di Vito}, Mostafa Mohammadian, Kyri Baker, {\bf Ferdinando Fioretto}}
+	{OPF-Net: Real-Time Stability Constrained AC Optimal Power Flow}
+	{\venue{AAAI Bridge on Explainable AI, Energy and Critical Infrastructure Systems -- at AAAI}, 2025}
+	{https://arxiv.org/abs/2410.19157}
+
+\labelw{AI4Mat:24}
+\wsentryAwdAR
+	{29}
+	{\student{Jacob K.~Christopher}, Stephen Baek, {\bf Ferdinando Fioretto}}
+  	{Physics-Aware Generative Diffusion Models for Micro-structure Material Design}
+  	{\venue{AI 4 Material science -- NeurIPS}, 2024}
+	{https://arxiv.org/abs/2402.03559}
+	{39\%}
+	{[Oral]}{(6\% of the accepted papers.)}
+
+\labelw{ENLSP:24}
+\wsentryAR
+	{28}
+	{\student{Jacob K.~Christopher}, \student{Michael Cardei}, Brian R Bartoldson, Bhavya Kailkhura, {\bf Ferdinando Fioretto}}
+	{Speculative Diffusion Decoding: Accelerating Language Generation through Diffusion}
+	{\venue{Efficient Natural Language and Speech Processing (ENLSP) -- at NeurIPS}, 2024}
+	{https://arxiv.org/abs/2408.05636}
+	{29\%}
+
+\labelw{ELLIS:24}
+\wsentry
+	{27}
+	{\student{Jacob K.~Christopher}, Stephen Baek, {\bf Ferdinando Fioretto}}
+	{Physics-Aware Diffusion Models for Micro-structure Material Design}
+	{\venue{ELLIS ML for Molecules and Materials in the Era of LLMs Workshop}, 2024}
+	{~}
+
+
+\labelw{MLPS:24}
+\wsentry
+ 	{25}
+	{\student{Jacob K.~Christopher}, Stephen Baek, {\bf Ferdinando Fioretto}}
+  	{Constrained Synthesis with Projected Diffusion Models}
+  	{\venue{Machine Learning and the Physical Sciences Workshop -- at NeurIPS}, 2024}
+	{https://arxiv.org/abs/2402.03559}
+
+\labelw{RegML:24}
+\wsentryAwdAR
+	{24}
+	{Prakhar Ganesh, \student{Cuong Tran}, Reza Shokri, {\bf Ferdinando Fioretto}}
+	{The Data Minimization Principle in Machine Learning}
+	{\venue{Workshop on Regulatory ML -- at NeurIPS}, 2024}
+	{https://arxiv.org/abs/2405.19471}
+	{\~30.0\%}
+	{[Oral]}{}
+
+\labelw{DAE:24}
+\wsentryAR
+	{23}
+	{\student{My H.~Dinh}, \student{James Kotary}, {\bf Ferdinando Fioretto}}
+	{Differentiable Approximations of Fair OWA Optimization}
+	{\venue{Workshop on Differentiable Almost Everything -- at ICML}, 2024}
+	{https://arxiv.org/abs/2402.07772}
+	{27\%}
+
+\labelw{GenLaw:24}
+\wsentryAR
+	{22}
+	{{\bf Ferdinando Fioretto}}
+	{The Data Minimization Principle in Machine Learning}
+	{\venue{Workshop on Generative AI and Law -- at ICML}, 2024}
+	{https://arxiv.org/abs/2405.19471}
+	{\~30.0\%}
+
+\labelw{cAI:23}
+\wsentry 
+	{21}%{ArXiv}
+	{Vladimir Dvorkin, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Pierre Pinson, Jalal Kazempour}
+	{Privacy-Preserving Convex Optimization: When Differential Privacy Meets Stochastic Programming}
+	{\venue{Workshop on Climate Change AI -- at NeurIPS}, 2023}
+	{http://arxiv.org/abs/2209.14152}
+
+\labelw{PPAI:22}
+\wsentryAwd
+	{20} %{PPAI}
+	{\student{Cuong Tran}, \student{My H.~Dinh}, {\bf Ferdinando Fioretto}}
+	{A Fairness Analysis on Private Aggregation of Teacher Ensembles}
+	{\venue{AAAI Workshop on Privacy Preserving Artificial Intelligence (PPAI)--at AAAI}, 2022}
+	{http://arxiv.org/abs/2109.08630}
+	{Spotlight}{(15\% of the accepted papers)}
+	
+\labelw{TPDP:21}
+\wsentry
+	{19} %{TPDP}
+	{\student{Cuong Tran}, {\bf Ferdinando Fioretto}}
+	{Decision Making with Differential Privacy under the Fairness Lens}
+	{\venue{Theory and Practice of Differential Privacy (TPDP) -- at ICML}, 2021}
+	{https://tpdp.journalprivacyconfidentiality.org/2021/}
+ 
+\labelw{OptMAS:21}
+\wsentry
+	{18} %{OptLMAS}
+	{\student{Anudit Nagar}, \student{Cuong Tran}, {\bf Ferdinando Fioretto}}
+	{A Privacy-Preserving and Accountable Multi-agent Learning Framework}
+	{\venue{International Workshop on Learning and Optimization in Multi-Agent Systems (OPTLearnMAS)--at AAMAS}, 2021}
+	{https://optlearnmas21.github.io/}
+
+\labelw{PPAI:21}
+\wsentry
+	{17} %{PPAI}
+	{\student{Cuong Tran}, {\bf Ferdinando Fioretto}, Pascal Van~Hentenryck}
+	{Differentially Private and Fair Deep Learning: A Lagrangian Dual Approach}
+	{\venue{AAAI Workshop on Privacy Preserving Artificial Intelligence (PPAI) -- at AAAI}, 2021}
+	{https://arxiv.org/abs/2009.12562}
+
+\labelw{INFORMS:20a}
+\wsentry 
+	{16} %{INFORMS}
+	{{\bf Ferdinando Fioretto}, \student{Cuong Tran}, Pascal Van Hentenryck}
+	{Lagrangian Duality for Constrained Deep Learning}
+	{\venue{INFORMS}, 2020}
+	{http://meetings2.informs.org/wordpress/annual2020/}
+
+\labelw{INFORMS:20b}
+\wsentry 
+	{15} %{INFORMS}
+	{Lesia Mitridati, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+	{Differential Privacy For Stackelberg Games: An Application To Gas And Electricity Markets}
+	{\venue{INFORMS}, 2020}
+	{http://meetings2.informs.org/wordpress/annual2020/}
+
+\labelw{OptMAS:19}
+\wsentry 
+	{14} %{OptMAS}
+	{Khoi Hoang, {\bf Ferdinando Fioretto}, William Yeoh, Enrico Pontelli, Roie Zivan}
+	{A Large Neighboring Search Schema for Multi-Agent Optimization} 
+	{\venue{International Workshop on Optimization in Multi-Agent Systems (OPTMAS -- at AAMAS}, 2019}
+	{https://www2.isye.gatech.edu/~fferdinando3/cfp/OPTMAS19/}
+
+\labelw{OptMAS:18}
+\wsentry
+	{13} %{OptMAS}
+	{{\bf Ferdinando Fioretto}, Hong Xu, Sven Koenig, TK Satish Kumar}
+	{Solving Multiagent Constraint Optimization Problems on the Constraint Composite Graph} 
+	{\venue{International Workshop on Optimisation in Multi-Agent Systems 
+	(OptMAS)--at AAMAS}, 2018}
+	{~}
+
+\labelw{OptMAS:17}
+\wsentry
+	{12} %{OptMAS}	
+	{William Kluegel, Muhammad Aamir Iqbal, {\bf Ferdinando Fioretto}, William Yeoh, Enrico Pontelli}
+	{A Realistic Dataset for the Smart Home Device Scheduling Problem for DCOPs}
+	{\venue{International Workshop on Optimisation in Multi-Agent Systems (OPTMAS) -- at AAMAS}, 
+	2017}
+	{~}	
+
+\labelw{AISGSB:17}
+\wsentry
+	{11} %{AISGSB}
+	{{\bf Ferdinando Fioretto},  William Yeoh, Enrico Pontelli}
+	{A Multiagent System Approach to Scheduling Devices in Smart Homes}
+	{\venue{Workshop on AI for Smart Grids and Smart Buildings (AISGSB) -- at AAAI}, 2017}
+	{~}
+
+\labelw{MPREF:16}
+\wsentry
+	{10} %{MPREF} 
+	{Atena M.~Tabakhi, {\bf Ferdinando Fioretto}, William Yeoh}
+	{A Preliminary Study on Preference Elicitation in DCOPs for Scheduling Devices in Smart Buildings}
+	{\venue{10th Workshop on Advances in Preference Handling (MPREF) -- at IJCAI}, 2016}
+	{~}
+
+\labelw{TAD:16}
+\wsentry 
+	{9} %{TADA}
+	{Porag Chowdhury, Russell Y. Folk, {\bf Ferdinando Fioretto}, Christopher Kiekintveld, William Yeoh}
+	{Investigation of Learning Strategies for the SPOT Broker in Power TAC}
+  	{\venue{International Workshop on Agent Mediated Electronic Commerce and Trading Agents Design and Analysis (AMEC/TADA) -- at AAMAS}, 2016}
+	{~}
+
+\labelw{AISGSB:16}
+\wsentry 
+	{8} %{AISGSB}
+	{Khoi Hoang, {\bf Ferdinando Fioretto}, Ping Hou, Makoto Yokoo, William Yeoh, Roie Zivan}
+	{Proactive Dynamic DCOPs} 
+	{\venue{Workshop on AI for Smart Grids and Smart Buildings (AISGSB) -- at AAAI}, 2016}
+	{~}	
+
+\labelw{OptMAS:15a}
+\wsentry
+	{7} %{OptMAS} 
+	{{\bf Ferdinando Fioretto}, Federico Campeotto, Agostino Dovier, Enrico Pontelli, William Yeoh}
+	{Large Neighborhood Search with Quality Guarantees for Distributed Constraint Optimization Problems} 
+	{In \venue{International Workshop on Optimization in Multi-Agent Systems (OptMAS) -- at AAMAS}, 2015}
+	{~}
+
+\labelw{OptMAS:15b}
+\wsentry 
+	{6} %{OptMAS}
+	{{\bf Ferdinando Fioretto}, Tiep Le, William Yeoh, Enrico Pontelli, Tran Cao Son}
+	{Improving DPOP with Branch Consistency for Solving Distributed Constraint Optimization Problems}
+	{In \venue{International Workshop on Optimization in Multi-Agent Systems (OptMAS) -- at AAMAS}, 2015}
+	{~}
+
+\labelw{WCB:14}
+\wsentry 
+	{5} %{WCB}
+	{[$\nicefrac{\alpha}{\beta}$] Federico Campeotto, Alessandro Dal Pal\`{u}, Agostino Dovier, {\bf Ferdinando Fioretto}, Enrico Pontelli} 
+  	{Experimenting with FIASCO for protein structure prediction}
+	{\venue{Workshop on Constraint Based Methods for Bioinformatics (WCB) -- at CP}, 2014}
+	{https://bioinf.dimi.uniud.it/publication/11390-1024950/}
+
+\labelw{ParSearchOpt:14}
+\wsentry 
+	{4} %{ParSeachOpt}
+	{[$\nicefrac{\alpha}{\beta}$] Federico Campeotto, Alessandro Dal Pal\`{u}, Agostino Dovier, {\bf Ferdinando Fioretto}, Enrico Pontelli}
+	{Towards a complete constraint solver on GPU}
+	{\venue{Workshop on Parallel Methods for Search \& Optimization (ParSearchOpt)}, 2014}
+	{https://bioinf.dimi.uniud.it/publication/11390-1024946/}
+
+\labelw{WCB:13}
+\wsentry 
+	{3} %{WCB}
+	{{\bf Ferdinando Fioretto}, Enrico Pontelli}
+	{Community-based Gene Regulatory Network Inference via Constraint Programming}
+	{\venue{Workshop on Constraint Based Methods for Bioinformatics (WCB) -- at CP}, 2013}
+	{~} 
+
+\labelw{WCB:12}
+\wsentry
+	{2} %{WCB} 
+	{[$\nicefrac{\alpha}{\beta}$] Federico Campeotto, Alessandro Dal Pal\`{u}, Agostino Dovier, {\bf Ferdinando Fioretto}, Enrico Pontelli}
+	{Protein Loop Modelling via Constraints and Fragment Assembly}
+	{\venue{Workshop on Constraint Based Methods for Bioinformatics (WCB) -- at CP}, 2012}
+	{~} 
+
+\labelw{WCB:11}
+\wsentry 
+	{1} %{WCB}
+	{[$\nicefrac{\alpha}{\beta}$] Michael R. Best, Kabi Bhattarai, Federico Campeotto, Alessandro Dal Pal\`{u}, Hung Dang, Agostino Dovier, {\bf Ferdinando Fioretto}, Federico Fogolari, Tiep Le, Enrico Pontelli}
+	{Introducing FIASCO: Fragment-based Interactive Assembly for protein Structure prediction with COnstraints}
+ 	{\venue{Workshop on Constraint Based Methods for Bioinformatics (WCB) -- at CP}, pages 27--36, 2011}
+  	{https://air.unipr.it/handle/11381/2396968}
+\end{publicationlist}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsectionTitle{Theses}
+\begin{publicationlist}{theses}
+\journalentry
+	{2}
+	{{\bf Ferdinando Fioretto}}
+	{Exploiting the Structure of Distributed Constraint Optimization Problems}
+	{Ph.D. thesis, University of Udine (dual degree with New Mexico State University), 2016}
+	{https://hdl.handle.net/11390/1132725}
+
+\journalentry
+	{1}
+	{{\bf Ferdinando Fioretto}}
+	{A Constraint Programming Approach for the Analysis of Proteins Conformations Via Fragment Assembly}
+	{Master's thesis, New Mexico State University, 2011}
+	{https://www.cs.nmsu.edu/~gradrep/research/msthesis/fioretto-master-thesis.pdf}
+\end{publicationlist}
+
+\subsectionTitle{Preprints and Technical Reports}
+\begin{publicationlist}{preprints}
+
+\wsentry
+	{20}
+	{\student{Michael Cardei}, Anjun Hu, \student{Chenrui Ma}, Francesco Pinto, Chawin Sitawarin, Chulin Xie, {\bf Ferdinando Fioretto}}
+	{Only What You've Signed up For: Secure Workflows with Constrained Diffusion Agents}
+	{\venue{CoRR abs}/2610.15177, 2026}
+	{https://arxiv.org/abs/2610.15177}
+
+\wsentry
+	{23}
+	{Chenrui Ma, Xi Xiao, Lin Zhao, Xinru Jiang, Tianyang Wang, Yanning Shen, {\bf Ferdinando Fioretto}}
+	{Posterior Flow Matching}
+	{\venue{CoRR abs}/2610.13994, 2026}
+	{https://arxiv.org/abs/2610.13994}
+
+\wsentry
+	{19}
+	{Eugene Bagdasarian, Lillian Tsai, Sahar Abdelnabi, et al.\ (including {\bf Ferdinando Fioretto})}
+	{Open and Emergent Problems in Agentic Privacy and Security: A Contextual Angle}
+	{\venue{Google Research technical report}, 2026 (section lead and coauthor)}
+	{https://research.google/pubs/open-and-emergent-problems-in-agentic-privacy-and-security-a-contextual-angle/}
+
+\wsentry
+	{18}
+	{Abdellah Aznag, Max Biggs, {\bf Ferdinando Fioretto}, \student{Joonhyuk Ko}}
+	{Survey Design for Fair Resource Allocation}
+	{\venue{SSRN}, 7555080, 2026}
+	{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7555080}
+
+\wsentry
+	{17}
+	{Michael Y.~Fatemi, \student{Jinhao Liang}, {\bf Ferdinando Fioretto}}
+	{Training-Free Diffusion Planning with Analytical Local Scores}
+	{\venue{CoRR abs}/2610.01959, 2026}
+	{https://arxiv.org/abs/2610.01959}
+
+\wsentry
+	{16}
+	{\student{Jinhao Liang}, \student{Jacob K.~Christopher}, Michael Frei, Tommaso Dreossi, {\bf Ferdinando Fioretto}}
+	{Simulator-Refined Diffusion for Radio-Frequency Inverse Design}
+	{\venue{CoRR abs}/2609.38363, 2026}
+	{https://arxiv.org/abs/2609.38363}
+
+\wsentry
+	{15}
+	{\student{Saswat Das}, Parvati Viswanathan, Daniel Donnelly, Chang Huang, Sahar Abdelnabi, {\bf Ferdinando Fioretto}}
+	{SEABench: Benchmarking Endogenous Misalignment In Self-Evolving Agents}
+	{\venue{CoRR abs}/2609.35596, 2026}
+	{https://arxiv.org/abs/2609.35596}
+
+\wsentry
+	{14}
+	{Haoxuan Luo, \student{Jameson Sandler}, {\bf Ferdinando Fioretto}}
+	{From Positionwise Confidence to Prefix Scheduling: Verifier Skipping in Speculative Decoding}
+	{\venue{CoRR abs}/2608.14787, 2026; also accepted at UncertaiNLP 2026 (non-archival)}
+	{https://arxiv.org/abs/2608.14787}
+
+% arXiv v3 supersedes the webpage's older title and author list for this ID.
+\wsentry
+	{13}
+	{\student{Vincenzo Di Vito}, \student{Yusuf Guven}, Babak Badnava, Deepjyoti Deka, Kaarthik Sundar, {\bf Ferdinando Fioretto}}
+	{Constrained Graph Diffusion for Mixed Integer Optimization}
+	{\venue{CoRR abs}/2608.13079, 2026}
+	{https://arxiv.org/abs/2608.13079}
+
+\wsentry
+	{12}
+	{\student{Jacob K.~Christopher}, James E.~Warner, {\bf Ferdinando Fioretto}}
+	{Constraint-Aware Flow Matching: Decision Aligned End-to-End Training for Constrained Sampling}
+	{\venue{CoRR abs}/2605.12754, 2026}
+	{https://arxiv.org/abs/2605.12754}
+
+\wsentry
+	{11}
+	{\student{Michael Cardei}, \student{Huu Binh Ta}, {\bf Ferdinando Fioretto}}
+	{Simple Self-Conditioning Adaptation for Masked Diffusion Models}
+	{\venue{CoRR abs}/2604.26985, 2026}
+	{https://arxiv.org/abs/2604.26985}
+
+\wsentry
+	{10}
+	{\student{Saswat Das}, {\bf Ferdinando Fioretto}}
+	{NeuroFilter: Activation-Based Guardrails for Privacy-Conscious LLM Agents}
+	{\venue{CoRR abs}/2601.14660, 2026}
+	{https://arxiv.org/abs/2601.14660}
+
+\wsentry
+	{9}
+	{\student{Jameson Sandler}, Ahmet \"{U}st\"{u}n, Marco Romanelli, Sara Hooker, {\bf Ferdinando Fioretto}}
+	{The Disparate Impacts of Speculative Decoding}
+	{\venue{CoRR abs}/2510.02128, 2025}
+	{https://arxiv.org/abs/2510.02128}
+
+\wsentry
+	{8}
+	{\student{Yusuf Guven}, \student{Vincenzo Di Vito}, {\bf Ferdinando Fioretto}}
+	{Learning to Solve Optimization Problems Constrained with Partial Differential Equations}
+	{\venue{CoRR abs}/2509.24573, 2025}
+	{https://arxiv.org/abs/2509.24573}
+
+\wsentry
+	{7}
+	{\student{Saswat Das}, \student{Jameson Sandler}, {\bf Ferdinando Fioretto}}
+	{Beyond Jailbreaking: Auditing Contextual Privacy in LLM Agents}
+	{\venue{CoRR abs}/2506.10171, 2025; also appeared at the MTI-LLM Workshop at NeurIPS 2025}
+	{https://arxiv.org/abs/2506.10171}
+
+\wsentry
+	{6}
+	{\student{Joonhyuk Ko}, Juba Ziani,  {\bf Ferdinando Fioretto}}
+	{Optimal Allocation of Privacy Budget on Hierarchical Data Release}
+	{\venue{CoRR abs}/2505.10871, 2025}
+	{https://www.arxiv.org/abs/2505.10871}
+
+\wsentry
+	{5}
+	{{\bf Ferdinando Fioretto}, Bhavya Kailkhura}
+	{How Can We Ground Frontiers Models for Biological Research to Domain Knowledge, First Principles, and Constraints?}
+	{\venue{Lawrence Livermore National Laboratory white paper}, LLNL-CONF-871579, 2025}
+	{https://www.osti.gov/servlets/purl/2511362}
+
+\wsentry
+	{4}
+	{\student{My H.~Dinh}, \student{James Kotary}, Lauryn P.~Gouldin, William Yeoh, {\bf Ferdinando Fioretto}}
+	{End-to-End Optimization and Learning of Fair Court Schedules}
+	{\venue{CoRR abs}/2410.17415, 2024}
+	{https://arxiv.org/abs/2410.17415}
+	
+
+
+\wsentry
+	{2}
+	{\student{James Kotary}, {\bf Ferdinando Fioretto}}
+	{Learning Constrained Optimization with Deep Augmented Lagrangian Methods}
+	{\venue{CoRR abs}/2403.03454, 2024}
+	{https://arxiv.org/abs/2403.03454}
+
+\wsentry
+	{1}
+	{\student{James Kotary}, \student{Jacob K.~Christopher}, \student{My H Dinh},
+	and {\bf Ferdinando Fioretto}}
+	{Analyzing and Enhancing the Backward-Pass Convergence of Unrolled Optimization}	
+	{\venue{CoRR abs}/2312.17394, 2023}
+	{https://arxiv.org/abs/2312.17394}
+
+\wsentry
+	{2}
+	{Terrence W.K.~Mak, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck}
+	{Bilevel Optimization for Differentially Private Optimization in Energy Systems}
+	{\venue{CoRR abs}/2001.09508, 2020}
+	{https://arxiv.org/abs/2001.09508}
+
+\wsentry
+	{1}
+	{Russell Bent, Carleton Coffrin, {\bf Ferdinando Fioretto}, Terrence W.K.~Mak, Patrick Panciatici, Pascal Van Hentenryck}
+	{GRG-Schema v4.0}
+	{\venue{Grid Research for Good (GRG)}, version 4.0, 2018 (technical documentation)}
+	{https://bpb-us-e1.wpmucdn.com/sites.gatech.edu/dist/3/865/files/2018/08/schemav4.0.pdf?bid=865}
+
+\end{publicationlist}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%--------------------------------------------------------------------
+%	Conference: Archieved Papers
+%--------------------------------------------------------------------
+\subsectionTitle{Archived and Extended Versions of Published Papers}
+\begin{publicationlist}{archives}
+
+\wsentry
+	{3}
+	{\student{Saswat Das},  Marco Romanelli, \student{Cuong Tran}, \student{Zarreen Reza}, 
+	Bhavya Kailkhura, {\bf Ferdinando Fioretto}}
+	{Low-rank finetuning for LLMs: A fairness perspective}
+	{\venue{CoRR abs}/2405.18572, 2024 ({\bf published at CoLoRAI 2025})}
+	{https://arxiv.org/abs/2405.18572}
+
+\wsentry
+	{12}%{ArXiv}
+	{\student{My H.~Dinh}, {\bf Ferdinando Fioretto}}
+	{Context-Aware Differential Privacy for Language Modeling}
+	{\venue{CoRR abs}/2301.12288, 2023}
+	{https://arxiv.org/abs/2301.12288}
+
+\wsentry 
+	{11}%{ArXiv}
+	{Sawinder Kaur, {\bf Ferdinando Fioretto}, Asif Salekin}
+	{Deadwooding: Robust Global Pruning for Deep Neural Networks} 
+	{\venue{CoRR abs}/2202.05226, 2022}
+	{http://arxiv.org/abs/2202.05226}
+
+\wsentry 
+	{10}%{ArXiv}
+	{\student{My H.~Dinh}, {\bf Ferdinando Fioretto}, Mostafa Mohammadian, Kyri Baker}
+	{Towards Understanding the Unreasonable Effectiveness of Learning AC-OPF Solutions}
+	{\venue{CoRR abs}/2111.11168, 2021}
+	{http://arxiv.org/abs/2111.11168}
+
+\wsentry % (NeruIPS-21)
+	{9}%{ArXiv}
+	{\student{Cuong Tran}, \student{My H.~Dinh}, {\bf Ferdinando Fioretto}}
+	{Differentially Private Deep Learning under the Fairness Lens}
+	{\venue{CoRR abs}/2106.02674, 2021 ({\bf extended NeurIPS-21 version})}
+	{http://arxiv.org/abs/2106.02674}
+
+\wsentry 
+	{8}%{ArXiv}
+	{\student{Anudit Nagar}, \student{Cuong Tran}, {\bf Ferdinando Fioretto}}
+	{A Privacy-Preserving and Trustable Multi-agent Learning Framework}
+	{\venue{CoRR abs}/2106.01242, 2021. ({\bf extended AAMAS-21 version})}
+	{https://arxiv.org/abs/2106.01242}
+
+\wsentry % (IJCAI-21 )
+	{7}%{ArXiv}
+	{\student{James Kotary}, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Bryan Wilder}
+	{End-to-End Constrained Optimization Learning: A Survey}
+	{\venue{CoRR abs}/2103.16378, 2021. ({\bf extended IJCAI-21 version})}
+	{https://arxiv.org/abs/2103.16378}
+
+\wsentry 
+	{6}%{ArXiv}
+	{Terrence W.K. Mak, {\bf Ferdinando Fioretto}, Pascal Van~Hentenryck}
+	{Load Embeddings for Scalable AC-OPF Learning}
+	{\venue{CoRR abs}/2101.03973, 2021}
+	{https://arxiv.org/abs/2101.03973}
+
+\wsentry 
+	{5}%{ArXiv} 
+	{Keyu Zhu, Pascal Van Hentenryck, {\bf Ferdinando Fioretto}}
+	{Bias and Variance of Post-processing in Differential Privacy}
+	{\venue{CoRR abs}/2010.04327, 2020 ({\bf extended AAAI-21 version})}
+	{https://arxiv.org/abs/2010.04327}
+
+\wsentry
+	{4}%{ArXiv} 
+	{Minas Chatzos, {\bf Ferdinando Fioretto}, Terrence W.K.~Mak, Pascal Van Hentenryck}
+	{High-Fidelity Machine Learning Approximations of Large-Scale Optimal Power Flow}
+	{\venue{CoRR abs}/2006.16356, 2020}
+	{https://arxiv.org/abs/2006.16356}
+
+\wsentry
+	{3}%{ArXiv} 
+	{Vladimir Dvorkin, {\bf Ferdinando Fioretto}, Pascal Van Hentenryck, Jalal Kazempour, Pierre Pinson}
+	{Differentially Private Convex Optimization with Feasibility Guarantees}
+	{\venue{CoRR abs}/2006.12338, 2020}
+	{https://arxiv.org/abs/2006.12338}
+
+\wsentry
+	{2}%{ArXiv} 
+	{{\bf Ferdinando Fioretto}, Terrence W.K.~Mak, Pascal Van Hentenryck}
+	{Predicting AC Optimal Power Flows: Combining Deep Learning and Lagrangian Dual Methods}
+	{\venue{CoRR abs}/1909.10461, 2019 ({\bf extended AAAI-20 version})}%: c\ref{AAAI:20})}
+	{https://arxiv.org/abs/1909.10461}
+
+\wsentry
+	{1}%{ArXiv} 
+	{{\bf Ferdinando Fioretto}, Terrence W. K. Mak, Pascal Van Hentenryck}
+	{Privacy-Preserving Obfuscation of Critical Infrastructure Networks} 
+	{\venue{CoRR abs}/1905.09778, 2019 ({\bf extended IJCAI-19 version})}%: c\ref{IJCAI:19})}
+	{https://arxiv.org/abs/1905.09778}
+
+\end{publicationlist}
+
+
+% section_patents
+%!TEX root=cvFioretto.tex
+% Section: Patents and patent applications
+\sectionTitle{Patents and Patent Applications}{}
+
+\begin{pubs}
+\textbf{2.} & \title{Constrained Sequence Generation Using Discrete Diffusion Models}.
+{\bf Ferdinando Fioretto}, Jacob K.~Christopher, and Michael Cardei.
+U.S. Patent Application Serial No.~19/722,273, filed June 26, 2026.\\[0.35em]
+
+\textbf{1.} & \title{Optimization-Based Differential Privacy}.
+{\bf Ferdinando Fioretto}, Chansoo Lee, and Pascal Van Hentenryck.
+University of Michigan technology disclosure, File No.~7707.\\[0.35em]
+\end{pubs}
+
+	
+	% \input{section_pubs_compact}  
+
+% section_teaching_mentoring
+%!TEX root= cvFioretto.tex
+%Section: Scholarships and additional info
+\sectionTitle{Teaching}{}%{\faMortarBoard}
+
+\begin{experiences}
+  \multicolumn{2}{l}{\textbf{Constraint-aware Generative AI for Science and Engineering (CS 6501)}, 
+                         \textit{University of Virginia}}\\[0.35em]
+  \textbf{Spring 2026} & \textsc{Course Evaluation: } {4.7 (class), 4.7 (instructor) / 5.00}\\
+
+  \multicolumn{2}{l}{\textbf{Responsible AI (CS 6501)}, 
+                         \textit{University of Virginia}}\\[0.35em]
+  \textbf{Spring 2025} & \textsc{Course Evaluation: } {4.67 (class), 4.24 (instructor) / 5.00}\\[0.35em]
+  \textbf{Spring 2024} & \textsc{Course Evaluation: } {4.8 (class), 4.75 (instructor) / 5.00}\\
+
+  \multicolumn{2}{l}{\textbf{Artificial Intelligence (CS 4710)}, 
+                         \textit{University of Virginia}}\\[0.35em]
+  \textbf{Fall 2025} & \textsc{Course Evaluation: } {4.70 (class), 4.60 (instructor) / 5.00}\\[0.35em]
+  \textbf{Fall 2024} & \textsc{Course Evaluation: } {4.21 (class), 3.98 (instructor) / 5.00}\\[0.35em]
+  \textbf{Fall 2023} & \textsc{Course Evaluation: } {4.33 (class), 4.50 (instructor) / 5.00}\\
+
+  \multicolumn{2}{l}{\textbf{Security and Privacy of Machine Learning (CS 700)}, 
+                         \textit{Syracuse University}}\\[0.35em]
+  \textbf{Spring 2022} & \textsc{Course Evaluation: } {4.93/5.00 (median 5.00)}\\[0.35em]
+  \textbf{Spring 2021} & \textsc{Course Evaluation: } {4.46/5.00 (median 5.00)}\\[0.35em]
+  \textbf{Spring 2020} & \textsc{Course Evaluation: } {4.55/5.00 (median 5.00)}\\
+  \emptySeparator
+
+  \multicolumn{2}{l}{\textbf{Introduction to Artificial Intelligence (CIS 467)}, 
+                         \textit{Syracuse University}}\\[0.35em]
+  \textbf{Fall 2023} & \textsc{Course Evaluation: } {4.15/5.00 (median 5.00)}\\[0.35em]
+  \textbf{Fall 2022} & \textsc{Course Evaluation: } {4.45/5.00 (median 5.00)}\\[0.35em]
+  \textbf{Fall 2021} & \textsc{Course Evaluation: } {4.48/5.00 (median 5.00)}\\[0.35em]
+  \textbf{Fall 2020} & \textsc{Course Evaluation: } {4.56/5.00 (median 5.00)}\\
+  \emptySeparator
+
+  \multicolumn{2}{l}{\textbf{Discrete Mathematics (CS 375)}, 
+                         \textit{Syracuse University}}\\[0.35em]
+   \textbf{Spring 2023} & \textsc{Course Evaluation: } {4.60/5.00 (median 5.00)}\\
+
+\end{experiences}
+
+\begingroup
+% Give the blue section title, rule, and first black heading distinct spacing.
+\titleformat{\section}{\Large\raggedright}{}{-12pt}{}[\vspace{3pt}\titlerule]
+\titlespacing{\section}{0pt}{0pt}{7pt}
+\sectionTitle{Mentoring}{}%{\faGroup}
+
+% Compact tables retain the CV's typography without shrinking the body text.
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\mentorrowgap}{1.5pt}
+\newenvironment{mentoringtable}[2]{%
+  \setlength{\tabcolsep}{4pt}%
+  \setlength{\LTleft}{0pt}%
+  \setlength{\LTright}{0pt}%
+  \setlength{\LTpre}{8pt}%
+  \setlength{\LTpost}{6pt}%
+  \renewcommand{\arraystretch}{1.03}%
+  \begin{longtable}{#1}%
+  #2\\[2pt]\hline
+  \endfirsthead
+  #2\\[2pt]\hline
+  \endhead
+}{\end{longtable}}
+
+\Needspace{8\baselineskip}
+\subsection*{Current PhD Students}
+\textit{University of Virginia, Computer Science. Dates indicate the start of the PhD program.}
+\begin{mentoringtable}{@{}M{4.2cm}M{2.2cm}M{\dimexpr\linewidth-6.4cm-4\tabcolsep\relax}@{}}
+  {\title{\textbf{Student}} & \title{\textbf{PhD Start}} & \title{\textbf{Research Focus}}}
+  \person{Vincenzo Di Vito} & Fall 2022 & Physics-informed machine learning\\[\mentorrowgap]
+  \person{Saswat Das} & Fall 2023 & Responsible AI; differential privacy; agentic AI\\[\mentorrowgap]
+  \person{Jacob K.~Christopher} & Fall 2023 & Generative AI for science; safety\\[\mentorrowgap]
+  \person{Jinhao Liang} & Fall 2024 & Generative AI; differentiable optimization\\[\mentorrowgap]
+  \person{Michael Cardei} & Fall 2024 & Constrained generative AI; diffusion language models\\[\mentorrowgap]
+  \person{Huu Binh Ta} & Fall 2025 & Generative AI; AI for science\\[\mentorrowgap]
+  \person{Zehua Wang} & Fall 2025 & Generative AI; privacy\\[\mentorrowgap]
+  \person{Jameson Sandler} & Fall 2025 & Fairness; generative AI; optimization\\[\mentorrowgap]
+  \person{Yusuf G{\"u}ven} & Fall 2026 & Constraint-aware generative AI for engineering\\[\mentorrowgap]
+  \person{Chenrui Ma} & Fall 2026 & Efficient generative modeling; trustworthy ML; multimodal AI\\[\mentorrowgap]
+\end{mentoringtable}
+
+\Needspace{10\baselineskip}
+\subsection*{Current MS and BS Students}
+\textit{University of Virginia, Computer Science. Dates indicate the start of lab involvement.}
+% Degree levels confirmed by Fioretto, October 2026. Martinez's first name
+% remains as in the supplied CV pending resolution of the website discrepancy.
+% Broad labels for Martinez, Elsayyad, Kanchan, Venkatapuram, Lewis, and Yao
+% were approved by Fioretto, October 13, 2026. Other interests are grounded in:
+% https://arxiv.org/abs/2609.35596 ; https://arxiv.org/abs/2610.01959
+% https://www.michaelfatemi.com/ ; https://vaisi.org/about
+% https://www.linkedin.com/in/lauren-laporta-570630273 (listed AI publications).
+\begin{mentoringtable}{@{}M{4.2cm}M{1.4cm}M{2.2cm}M{\dimexpr\linewidth-7.8cm-6\tabcolsep\relax}@{}}
+  {\title{\textbf{Student}} & \title{\textbf{Program}} & \title{\textbf{Joined Lab}} & \title{\textbf{Research Interests / Area}}}
+  \person{Michael Martinez} & MS & Spring 2026 & Generative AI; constrained generation\\[\mentorrowgap]
+  \person{Parvati Viswanathan} & MS & Spring 2026 & Agentic AI; AI safety\\[\mentorrowgap]
+  \person{Ali Elsayyad} & BS & Spring 2026 & Generative AI; constrained generation\\[\mentorrowgap]
+  \person{Jai Kanchan} & BS & Spring 2026 & Generative AI; constrained generation\\[\mentorrowgap]
+  \person{Ani Venkatapuram} & BS & Spring 2026 & Generative AI; constrained generation\\[\mentorrowgap]
+  \person{Michael Yoo Fatemi} & BS & Fall 2025 & Robotics; generative planning\\[\mentorrowgap]
+  \person{Aarav Lodha} & BS & Fall 2025 & AI safety; technical alignment\\[\mentorrowgap]
+  \person{Lauren LaPorta} & BS & Spring 2025 & Generative AI; AI governance\\[\mentorrowgap]
+  \person{Connor Lewis} & BS & Spring 2025 & Generative AI; constrained generation\\[\mentorrowgap]
+  \person{Alexander Yao} & BS & Summer 2025 & Generative AI; constrained generation\\[\mentorrowgap]
+\end{mentoringtable}
+
+\Needspace{8\baselineskip}
+\subsection*{Former Students, Postdocs, and Visitors}
+% Updated placements: Joonhyuk Ko's CV, James Kotary's homepage, Yehya
+% Farhat's homepage, and Cuong Tran's FAccT 2025 author affiliation.
+% https://www.joonhyukko.com/assets/Joonhyuk_Ko_CV.pdf
+% https://j-kota.github.io/ ; https://yehya-farhat.github.io/
+% My Dinh's graduation year is verified by UVA's dissertation archive:
+% https://libraetd.lib.virginia.edu/public_view/qv33rz143
+% My Dinh's and Peggy Cui's initial placements retain the supplied CV.
+% Primary placement sources for former postdocs, visitors, and interns:
+% https://jayantamandi.com/ ; https://stjohngrimbly.com/about/
+% https://rakshit-naidu.github.io/ ; https://rv.kaist.ac.kr/member-minseok-oh.html
+% https://www.aub.edu.lb/Registrar/catalogue2025-26/gr/Documents/gr-msfea.pdf
+% https://www.tugraz.at/fakultaeten/csbme/news/doctoral-examinations
+% Mehdi's departure was confirmed by Fioretto in October 2026; the exact
+% employer/role is awaiting confirmation, so it is not inferred here.
+\begin{mentoringtable}{@{}M{3.6cm}M{2.8cm}M{2.3cm}M{\dimexpr\linewidth-8.7cm-6\tabcolsep\relax}@{}}
+  {\title{\textbf{Name}} & \title{\textbf{Lab Role / Degree}} & \title{\textbf{Period}} & \title{\textbf{Next / Current Position}}}
+  \person{Joonhyuk Ko} & BS, UVA & 2023--2026 & PhD student, Princeton University (Fall 2026)\\[\mentorrowgap]
+  \person{Peggy Cui} & MS, UVA & Fall 2025 & ML engineer, fAIshion\\[\mentorrowgap]
+  \person{James Kotary} & PhD, UVA & 2020--2024 & Postdoctoral researcher, Pacific Northwest National Laboratory\\[\mentorrowgap]
+  \person{My Dinh} & PhD, UVA & 2021--2025 & Data Scientist, Walmart\\[\mentorrowgap]
+  \person{Cuong Tran} & PhD, Syracuse;\newline postdoc, UVA & 2020--2023;\newline 2023--2024 & NLP Scientist, Dyania Health\\[\mentorrowgap]
+  \person{Yehya Farhat} & MS, Syracuse & 2021--2022 & PhD student, Rice University\\[\mentorrowgap]
+  \person{Mehdi Taghizadeh} & Postdoc; UVA Climate Fellow & Joined Fall 2025 & AI research\\[\mentorrowgap]
+  \person{Lea Demelius} & Visiting PhD, TU Graz & Spring 2025 & Affiliated researcher, TU Graz; PhD completed in 2026\\[\mentorrowgap]
+  \person{Minseok Oh} & Visiting undergraduate & Summer 2025 & MS student, KAIST Robotics and Vision Lab\\[\mentorrowgap]
+  \person{Stefano Zampini} & Visiting PhD, U.~Genoa & Summer 2024 & PhD studies, University of Genoa\\[\mentorrowgap]
+  \person{Razane Tajeddine} & Visiting postdoc, U.~Helsinki & Sep.~2023--Mar.~2024 & Assistant Professor, Electrical and Computer Engineering, American University of Beirut\\[\mentorrowgap]
+  \person{St John Grimbly} & Visiting MS researcher & Spring 2023 & PhD candidate, University of Cape Town\\[\mentorrowgap]
+  \person{Jayanta Mandi} & Visiting PhD, KU Leuven & Jun.--Sep.~2022 & Postdoctoral Research Associate, Transport Data and AI, Loughborough University\\[\mentorrowgap]
+  \person{Rakshit Naidu} & MS research intern, CMU & Summer 2022 & PhD student, Machine Learning, Georgia Tech\\[\mentorrowgap]
+  \person{Kyle Beiter} & Undergraduate NSF REU & Summer 2021 & Data Scientist, Optiver\\[\mentorrowgap]
+\end{mentoringtable}
+\textit{Mehdi Taghizadeh was co-advised with Negin Alemazkoor; research: learning to optimize and energy.}
+
+\Needspace{8\baselineskip}
+\subsection*{PhD Dissertations}
+\begin{itemize}[nosep,topsep=2pt]
+  \item \person{James Kotary}: \textit{Integrating Constrained Optimization with Machine Learning to Enhance Data-Driven Decision Making}.
+  \item \person{My Dinh}: \textit{Bridging Machine Learning and Optimization: Learning Fair and Scalable Problem Solving}.
+  \item \person{Cuong Tran}: \textit{The Interplay between Privacy and Fairness in Learning and Decision-making Problems}.
+\end{itemize}
+\textbf{MS thesis.} \person{Yehya Farhat}: \textit{Surrogate ML Models for Optimization}.
+
+\Needspace{10\baselineskip}
+\subsection*{Additional Undergraduate and High-School Research Mentees}
+\textit{UVA: University of Virginia; SU: Syracuse University; HS: high school.}
+\begin{mentoringtable}{@{}M{1.6cm}M{\dimexpr\linewidth-1.6cm-2\tabcolsep\relax}@{}}
+  {\title{\textbf{Year}} & \title{\textbf{Mentees and Home Institutions}}}
+  2026 & \textbf{Junsung Lee}; \textbf{Yunho Cho} (summer research interns).\\[\mentorrowgap]
+  2025 & \textbf{Xiaotian Gu}, \textbf{Natalia Wunder}, \textbf{Joseph Lee} (BS, UVA, Spring);
+    \textbf{Kyle Briggs} (BS, UVA, Summer); \textbf{Aiden Want} (HS, Academy of Science, Summer).\\[\mentorrowgap]
+  2024 & \textbf{Aran Jothi}, \textbf{Pranav Vaddepalli} (BS, UVA, Fall);
+    \textbf{Shujun Xia} (BS, City University of Hong Kong, Summer);
+    \textbf{Zarreen Reza} (BS, OpenMined, Spring).\\[\mentorrowgap]
+  2023--2024 & \textbf{Catherine Smolka} (HS, Deep Run High School, Virginia).\\[\mentorrowgap]
+  2023 & \textbf{Eric Nguyen} (BS, UVA, Fall);
+    \textbf{Pranav Putta} (BS, Georgia Tech, Summer; NSF REU);
+    \textbf{Winston Tsui}, \textbf{Zhongquan Cheng} (BS, SU, Summer).\\[\mentorrowgap]
+  2022 & \textbf{Adya Parida} (BS, SU, Fall; NSF REU);
+    \textbf{Deniz Gursoy} (HS, Fayetteville High School, Summer);
+    \textbf{Saswat Das} (undergraduate researcher, NISER, Summer; now UVA PhD);
+    \textbf{Utsav Pathak} (BS, Alliance University, Bengaluru, Summer);
+    \textbf{Daiwei Shen} (BS, Northwestern, Summer);
+    \textbf{Sunisth Kumar} (BS, Bennett University, Summer).\\[\mentorrowgap]
+  2021 & \textbf{Shantanu Jhaveri} (BS, USC, Summer; NSF REU);
+    \textbf{Dayong Gu}, \textbf{Guoliang Chen}, \textbf{Pradyumn Yadav} (BS, SU, Summer).\\[\mentorrowgap]
+  2020 & \textbf{Anudit Nagar}, \textbf{Zhiyan Yao}, \textbf{Zifei Lu}, \textbf{Thomas Montfort},
+    \textbf{Cong Liu}, \textbf{Pratik Paranjape} (BS, SU, Summer);
+    \textbf{Pavan Kumar Vaddineni} (BS, SU, Spring).\\[\mentorrowgap]
+  2016--2018 & \textbf{William Kluegel} (BS, New Mexico State University, 2016--2018);
+    \textbf{Lyndon Shi}, \textbf{Jiayu Chen} (BS, University of Michigan, 2018);
+    \textbf{Eric Frechette} (BS, New Mexico State University, 2016).\\[\mentorrowgap]
+\end{mentoringtable}
+
+\Needspace{8\baselineskip}
+\subsection*{PhD Dissertation Committee}
+% Lea Demelius's August 2026 examination and Fioretto's examiner role are
+% listed by TU Graz: https://www.tugraz.at/fakultaeten/csbme/news/doctoral-examinations
+\begin{mentoringtable}{@{}M{1.6cm}M{\dimexpr\linewidth-1.6cm-2\tabcolsep\relax}@{}}
+  {\title{\textbf{Year}} & \title{\textbf{Students and Institutions}}}
+  2026 & \textbf{Ryan Chen} (Carnegie Mellon University);
+    \textbf{Yucheng Fu} (University of Virginia);
+    \textbf{Lea Demelius} (TU Graz).\\[\mentorrowgap]
+  2025 & \textbf{Prince Wang} (Carnegie Mellon University);
+    \textbf{Zihan QE}, \textbf{Rahul Ramesh Reddy}, \textbf{Xingbo Fu}, \textbf{Kai Chen},
+    \textbf{Anders Gyllenhoff}, \textbf{Hannah Cyberey}, \textbf{Chen Gong},
+    \textbf{Galen Harrison}, \textbf{Felipe Toledo} (University of Virginia);
+    \textbf{Mostafa Mohammadian} (University of Colorado, Boulder).\\[\mentorrowgap]
+  2024 & \textbf{Luca Giuliani}, \textbf{Eleonora Misino} (University of Bologna);
+    \textbf{Guangtao Zheng} (University of Virginia).\\[\mentorrowgap]
+  2023 & \textbf{Dung Nguyen}, \textbf{Elena Long} (University of Virginia);
+    \textbf{Khang Tran} (New Jersey Institute of Technology);
+    \textbf{Keyu Zhu} (Georgia Institute of Technology);
+    \textbf{Adrià Fenoy Barcel} (University of Verona).\\[\mentorrowgap]
+  2022 & \textbf{Jeroen Fransman} (Delft University of Technology);
+    \textbf{Pegah Hozhabrierdi} (Syracuse University);
+    \textbf{Carlos Pinzon} (École Polytechnique).\\[\mentorrowgap]
+  2021 & \textbf{Baocheng Geng}, \textbf{Pranay Sharma} (Syracuse University).\\[\mentorrowgap]
+\end{mentoringtable}
+
+% Awards and research experience are the final entry of Mentoring.
+% Checked against primary profiles:
+% https://saswatdas.com/ ; https://jacobchristopher.github.io/assets/resume.pdf
+% https://michaelcardei.github.io/ ; https://liangjinhao.com/
+% https://merry7cherry.github.io/ (accessed October 2026).
+\Needspace{8\baselineskip}
+\subsection*{Selected Student Awards and Research Experience}
+\begin{itemize}[nosep,topsep=3pt]
+  \item \person{Jacob K.~Christopher, Michael Cardei, and Jinhao Liang}:
+    \awardText{DARPA Disruptive Idea Award}, NeuS 2025.
+  \item \person{Jacob K.~Christopher and Michael Cardei}:
+    \awardText{Best Student Paper Award}, NeurIPS AI4D3 Workshop (2025);
+    best paper, UVA LLM Workshop (2024); NAACL 2025 oral.
+  \item \person{Michael Cardei}: \awardText{NSF Graduate Research Fellowship} (2025).
+    Research internships: Visa (Summer 2025); Lawrence Livermore National Laboratory (2026).
+  \item \person{Jacob K.~Christopher}: NeurIPS 2025 spotlight; MLSys 2026 oral.
+    Research experience: Lawrence Livermore National Laboratory (Summer 2024);
+    NASA Langley (Oct.~2025--Jan.~2026); Cerebras Systems (Summer 2026).
+  \item \person{Saswat Das}: \awardText{Best Paper Award}, AAAI CoLoRAI Workshop (2025);
+    AAAI 2025 oral; ICML Gold Reviewer and NeurIPS Top Reviewer (2026).
+    Internships: Pacific Northwest National Laboratory (Summer/Fall 2025 and 2026).
+  \item \person{Vincenzo Di Vito}: ICLR 2025 spotlight.
+    Internships: Los Alamos National Laboratory (Summers 2024, 2025); Google DeepMind (Fall 2025).
+  \item \person{Jinhao Liang}: AAAI AI+ORMS Bridge and MAPF Workshop orals (2025).
+    Internship: Argonne National Laboratory (Summer 2025).
+  \item \person{Chenrui Ma}: UVA Computer Science Scholar Fellowship and NeurIPS Top Reviewer (2026).
+    Student collaborator, Oak Ridge National Laboratory (2025--present).
+  \item \person{Joonhyuk Ko}: \awardText{NSF Graduate Research Fellowship} (2026);
+    CRA Outstanding Undergraduate Researcher Award finalist (2026), honorable mention (2025);
+    UVA Louis T.~Rader Undergraduate Research Award (2025); AAAI 2025 oral;
+    Carnegie Mellon research internship (Summer 2025).
+  \item \person{Cuong Tran}: \awardText{Caspar Bowden PET Award} (2022);
+    NeurIPS 2022 Best Paper Award nomination.
+  \item \person{Jameson Sandler}: highest distinction in CS, UVA.
+\end{itemize}
+\endgroup
+
+
+
+% section_projects
+%!TEX root= cvFioretto.tex
+%Section: Project
+\sectionTitle{Research Grants and Gifts}{}%{\faFlask}
+\smallskip
+\begin{keywords}
+\keywordsentry{\textbf{Summary}:}
+{\underline{Total External}: \$4,586,403 ~~ (\$3,234,636 as PI)
+\hspace{8pt} \underline{Total Internal}: \$281,000}%
+\end{keywords}
+
+% 95+470+61.233+600+100+30+5+30+10+20+600+520+55+515+60+500+500+3+5+3+50+4+15+25+5+3+3+180
+% 100 + 60 + 21 + 80
+% -963
+\begin{itemize}
+	\interlinepenalty=10000
+	% Cerebras final terms ($95,000 for 12 months) confirmed by Fioretto,
+	% October 13, 2026. Dates and descriptive project title follow the
+	% June 29, 2026 proposal attached to his August 12, 2026 award email.
+	\Needspace{4\baselineskip}
+	\item \textbf{\textsc{Cerebras Systems - Contract}},
+	(\$95,000) \hfill \textsc{9/26-8/27}\\
+	{\bf Project title:} \nemph{Theory-grounded Methods for Efficient Discrete and Masked Diffusion Language Models}\\
+	{\bf Role:} PI
+
+	\item \textbf{\textsc{Department of Energy}}, 
+	(\$470,000  UVA portion: \$100,000)	    \hfill \textsc{8/26-4/27}\\
+	{\bf Project title:} \nemph{Genesis Mission Phase I: From Static to Adaptive Grids: Autonomous Topology Control at Scale}\\
+	{\bf Role:} co-PI
+
+	\item \textbf{\textsc{Arena AI - contract}}, 
+	(\$61,233)  	    \hfill \textsc{7/26-2/27}\\
+	{\bf Project title:} \nemph{Constrained-aware Diffusion for Optimized Chip Design}\\
+	{\bf Role:} PI
+
+	\Needspace{4\baselineskip}
+	\item \textbf{\textsc{3Cavaliers Funding Award}}, 
+	(\$80,000)  	    \hfill \textsc{7/26-6/27}\\
+	{\bf Project title:} \nemph{Personalized Post-Surgical Spine Care through Biomechanical Stress Profiling with AI-Powered Implantable Sensors}\\
+	{\bf Role:} co-PI (with Kyusang Lee (PI) and Jung-Bum Shin (co-PI))
+
+	% Keep the grant heading with its project title and role after repagination.
+	\Needspace{3\baselineskip}
+	\item \textbf{\textsc{National Science Foundations}}, 
+	(\$600,000)  	    \hfill \textsc{9/25-8/28}\\
+	{\bf Project title:} \nemph{Constrained Generation for Scientific and Engineering Applications}\\
+	{\bf Role:} PI
+
+	\item \textbf{\textsc{DARPA}}, 
+	(\$100,000) \hfill \textsc{8/25-7/26}\\
+	{\bf Project title:} \nemph{Neuro-symbolic Generative Diffusion Models for Physically Grounded, Robust, and Safe Generation}\\
+	{\bf Role:} PI
+
+	\item \textbf{\textsc{Office of Naval Research}}, 
+	(\$180,000) \hfill \textsc{1/26-12/28}\\
+	{\bf Project title:} \nemph{AI-SCORE: Artificial Intelligence School for Computer science and Operations Research Education}\\
+	{\bf Role:} PI (with Lavanya Marla (UIUC) as coPI)
+
+	\item \textbf{\textsc{4-VA}}, 
+	4-VA Collaborative Research Program (\$30,000) \hfill \textsc{6/25-5/26}\\
+	{\bf Project title:} \nemph{Towards Fair Decision Systems: Augmenting LLMs with Causal Graph Discovery}\\	
+	{\bf Role:} PI (with Ziwei Zhu (GMU) as coPI)
+
+	\Needspace{4\baselineskip}
+	\item \textbf{\textsc{4-VA}}, 
+	4-VA Collaborative Research Program (\$5,000) \hfill \textsc{6/25-5/26}\\
+	{\bf Project title:} \nemph{A Decomposition Architecture for Solving Constrained Combinatorial Optimization Problems}\\	
+	{\bf Role:} co-PI (with Esra Toy (Virginia Tech) as lead PI)
+
+	\item \textbf{\textsc{NVIDIA}}, 
+	NVIDIA Academic Research Award (GPUs usage) (15,000 hours on A100) \hfill \textsc{5/25-12/25}\\
+	{\bf Role:} PI
+
+	\item \textbf{\textsc{Google}}, 
+	Google Cloud Academic Research Award (~\$10,000 in compute credits) \hfill \textsc{4/25}\\
+	{\bf Role:} PI
+
+	\item \textbf{\textsc{LaCross Institute}}, 
+	2025 Fellowship in AI Research 
+	(\$100,000 [entire amount for the PI]) \hfill \textsc{06/25-05/27}\\
+	{\bf Role:} PI (with collaborator Max Biggs)
+
+	\item \textbf{\textsc{Cohere for AI}}, 
+	Cohere For AI Research Grant (LLM credits) (\$20,000) \hfill \textsc{12/24}\\
+	{\bf Role:} PI
+
+	\item \textbf{\textsc{University of Virginia (Research Innovation Award)}}
+	(\$60,000)
+	\hfill \textsc{8/24-7/25}\\
+	{\bf Project title:} \nemph{Understanding and Mitigating Privacy Leakage Risks for Large Language Model Applications}\\
+	{\bf Role:} PI (with David Evans as coPI)
+
+	\item 
+	\textbf{\textsc{National Science Foundation (CISE - RI)}}
+	(\$600,000 - UVA portion: \$350,000)
+	\hfill \textsc{08/23-07/26}\\
+	{\bf Project title:} \link{https://www.nsf.gov/awardsearch/showAward?AWD\_ID=2232054}
+	{\em Collaborative Research: End-to-end Learning of Fair and Explainable Schedules for Court Systems}\\
+	{\bf Role:} Lead PI (with L.~Gouldin (\textsc{Syr}) as coPI and W.~Yeoh \textsc{WashU} as collaborative PI)
+
+	\item
+	\textbf{\textsc{National Science Foundation (EECS - EPCN)}}
+	(\$520,000 - UVA porition: \$260,000)
+	\hfill \textsc{08/23-07/26}\\
+	{\bf Project title:} \link{https://www.nsf.gov/awardsearch/showAward?AWD\_ID=2242931}
+	{\em Collaborative Research: Physics Informed Real-time Optimal Power Flow}\\
+	{\bf Role:} PI (with Kyri Baker (\textsc{UC Boulder}) as collaborative PI)
+	
+	\item
+	\textbf{\textsc{Amazon Research Awards AWS AI}}
+	(\$55,000)
+	\hfill\textsc{01/23}\\
+	{\bf Project title:} \nemph{Toward Understanding the Unintended Disparate Impacts of Private Machine Learning Systems}\\
+	{\bf Role:} PI
+
+	\item
+	\textbf{\textsc{National Science Foundation (CAREER, CISE - RI)}}
+	(\$515,403)
+	\hfill\textsc{03/22-02/27}\\
+	{\bf Project title:} \link{https://www.nsf.gov/awardsearch/showAward?AWD\_ID=2143706}
+	{\em CAREER: End-to-end Constrained Optimization Learning}\\
+	{\bf Role:} PI
+
+	\item
+	\textbf{\textsc{Google Research Scholar Award}}
+	(\$60,000)
+	\hfill\textsc{06/22}\\
+	{\bf Project title:} \link{https://research.google/outreach/research-scholar-program/recipients/}{\em On the Equity of Differentially Private Decision Processes}\\
+	{\bf Role:} PI
+
+	\item
+	\textbf{\textsc{National Science Foundation (CISE - SaTC)}}
+	(\$500,000 - UVA portion: \$281,000)
+	\hfill\textsc{10/21-09/25}\\
+	{\bf Project title:} \link{https://www.nsf.gov/awardsearch/showAward?AWD\_ID=2133169}
+	{\em Collaborative Research: SaTC: Core: Small: Privacy and Fairness in Critical Decision Making}\\
+	{\bf Role:} Lead PI (with P.~Van Hentenryck (\textsc{Georgia Tech}) as collaborative PI)
+
+	\item
+	\textbf{\textsc{National Science Foundation (CISE - RI)}}
+	(\$500,000 - UVA portion: \$266,000)
+	\hfill\textsc{10/20-09/24}\\
+	{\bf Project title:} 
+	\link{https://www.nsf.gov/awardsearch/showAward?AWD\_ID=2007164}{\em Collaborative Research: RI: Small: Deep Constrained Learning for Power Systems}\\
+	{\bf Role:} PI (with P.~Van Hentenryck (\textsc{Georgia Tech}) as collaborative PI)
+
+	\item
+	\textbf{\textsc{CUSE Program}}
+	(\$21,000)
+	\hfill\textsc{07/21-06/23}\\
+	{\bf Project title:} \nemph{On the Potential Perils of Fairness Algorithms in Decision Making and Learning Tasks}\\
+	{\bf Role:} PI (with S.~Soundarajan (\textsc{Syr}) as coPI)	
+\end{itemize}
+
+\subsectionTitle{\hspace{-16pt}Travel and Service Grants}
+
+\medskip
+\begin{itemize}
+	\interlinepenalty=10000
+	\item \nemph{Support for Scholarship awards to attend the 2025 AAAI Privacy Preserving AI workshop} \hfill\textsc{03/25}\\
+	{\bf Sponsorship from:} 
+	\textit{Deloitte} {(\$3,000)};
+	\textit{Google} {(\$5,000)}; 
+	\textit{Apple} {(\$3,000)};
+	\textit{OpenDP} {(\$500)}\\
+	{\bf Role:} PI
+
+	\item
+	\textbf{National Science Foundation}
+	{(\$50,000)} \hfill\textsc{05/24}\\
+	{\bf Project title:} \nemph{Conference: Artificial Intelligence Summer School for Computer Science and Operations Research Education}\\
+	{\bf Role:} coPI (with Lavanya Marla (\textsc{UIUC}) as PI
+
+	\item
+	\textbf{Artificial Intelligence Journal}
+	{(\$4,000)} \hfill\textsc{03/24}\\
+	{\bf Project title:} \nemph{Student Support AI-SCORE 2024}\\
+	{\bf Role:} PI {(with Lavanya Marla)}
+	
+	\item
+	\textbf{Artificial Intelligence Journal}
+	({\$15,000}) \hfill\textsc{01/23}\\
+	{\bf Project title:} \nemph{Student Support for AAMAS 2023}\\
+	{\bf Role: } PI (with Ana L. C. Bazzan)
+
+	\item
+	\textbf{National Science Foundation}
+	{(\$25,000)}
+	\hfill\textsc{05/23}\\
+	{\bf Project title:} \nemph{Travel: Travel: Doctoral Mentoring Consortium at the 22nd International Conference on Autonomous Agents and Multiagent Systems}\\
+	{\bf Role:} PI
+
+	\item \nemph{Support for Scholarship awards to attend the 2024 AAAI Privacy Preserving AI workshop} \hfill\textsc{03/24}\\
+	{\bf Sponsorship from:} 
+	\textit{Google} {(\$5,000)}; 
+	\textit{NJIT} {(\$2,500)};
+	\textit{OpenDP} {(\$500)}\\
+	{\bf Role:} PI
+
+	\item \nemph{Support for Scholarship awards to attend the 2023 AAAI Privacy Preserving AI workshop} \hfill\textsc{03/23}\\
+	{\bf Sponsorship from:} 
+	\textit{Google} {(\$2,500)}\\
+	{\bf Role:} PI
+\end{itemize}
+
+	
+	% \input{section_pending-support}
+%	\newpage
+
+
+% section_talks
+%!TEX root=cvFioretto.tex
+
+\sectionTitle{Tutorials, Selected Invited Talks and Media interviews}{}%{\faTv}%{\faMicrophone}
+\vspace{6pt}
+% Keep the expanded list compact without reducing the body font size.
+\begin{itemize}[itemsep=0pt,parsep=0pt,topsep=4pt]
+  % Allow page breaks between entries, not between a talk title and its venue.
+  \interlinepenalty=10000
+  % Invitation accepted; the date and title are not yet scheduled (user confirmation).
+  \item {\bf Invited Talk} (forthcoming; title to be announced). \hfill{Date TBA}\\
+  {\nemph{INFORMS Student Chapter, Virginia Tech}}
+
+  \item {\bf Invited Talk} (forthcoming). \hfill{Jan 2027}\\
+  \press{https://cvent.me/NZOzeM}{{\nemph{Grid Science Winter School and Conference, Los Alamos National Laboratory, Santa Fe, NM}}}
+
+  \item {\bf Invited Talk} (forthcoming): Constrained-aware Generative AI: The verification layer for physical intelligence. \hfill{Dec 7, 2026}\\
+  {\nemph{Department of Computer Science, Rice University (virtual)}}
+
+  \item {\bf Panelist} (forthcoming): AI Readiness: Trust, Safety and Governance. \hfill{Dec 4, 2026}\\
+  \press{https://www.darden.virginia.edu/lacross-ai-institute/events/conference}{{\nemph{UVA Conference on Ethical AI in Business, LaCross AI Institute, UVA Darden School of Business}}}
+
+  % Interview released November 6, 2026 by UVA Cognitive Science.
+  \item {\bf Media Interview}: Teaching AI to Follow the Rules: A Conversation with Professor Nando Fioretto. \hfill{Nov 2026}\\
+  \press{https://cogsci.as.virginia.edu/teaching-ai-follow-rules-conversation-professor-nando-fioretto}{{\nemph{Cognitive Science Connections, University of Virginia}}}
+
+  % Keynote title, role, and October 6, 2026 date verified in the department program:
+  % https://engineering.virginia.edu/news-events/events/cs-research-symposium
+  \item {\bf Keynote Talk}: Constrained-aware Generative AI for Scientific Applications. \hfill{Oct 2026}\\
+  {\nemph{CS Research Symposium, Department of Computer Science, University of Virginia}}
+
+  % Invited chair/moderator role confirmed by email threads 19f81341ce965227
+  % and 1a062f2c022ed1fd. Both September 14, 2026 roles appear in the final agenda:
+  % https://events.ornl.gov/ai-core26/event-agenda/
+  \item {\bf Panel Chair and Moderator}: Who Does the Science? \hfill{Sep 2026}\\
+  {\nemph{ORNL AI-CORE Universities Workshop, University of Virginia}}
+
+  \item {\bf Panelist}: Genesis Mission Project Panel. \hfill{Sep 2026}\\
+  {\nemph{ORNL AI-CORE Universities Workshop, University of Virginia}}
+
+  \item {\bf Invited Talk}: Grounding Generative Models in Constraints and Physical Principles: Towards Reliable Scientific and \mbox{Engineering Designs}. \hfill{Aug 2026}\\
+  {\nemph{alphaXiv, AI for Science}}
+
+  \item {\bf Invited Talk}: Discrete LLMs for Scientific Research. \hfill{July 2026}\\
+  {\nemph{DL4Sci Summer School, Berkeley, CA}}
+
+  \item {\bf Invited Talk}: Differentiable Optimization meets Generative Models. \hfill{May 2026}\\
+  {\nemph{AI-SCORE Summer School}}
+
+  \item {\bf Invited Talk}: Research at the RAISE Lab. \hfill{April 2026}\\
+  {\nemph{University of Virginia, UVA Department of Computer Science Town Hall}}
+
+  \item {\bf Invited Talk}: Constrained-aware Agents for Accelerating Scientific and Engineering Research. \hfill{March 2026}\\
+  {\nemph{Biocomplexity, UVA}}
+
+  \item {\bf Invited Talk}: Constrained-aware Agents for Accelerating Scientific and Engineering Research. \hfill{March 2026}\\
+  {\nemph{University of Michigan}}
+
+  % Joint presentation title, speakers, and January 30, 2026 date verified in the program:
+  % https://wwwprod3.darden.virginia.edu/lacross-ai-institute/events/fair-symposium
+  \item {\bf Research Presentation} (with Max Biggs): Privacy \& Fairness in AI Pipelines. \hfill{Jan 2026}\\
+  {\nemph{Fellowships in AI Research (FAIR) Symposium, LaCross Institute for Ethical AI in Business, UVA Darden School of Business}}
+
+  \item {\bf Invited Talk}: Speculative Diffusion Decoding: Massively Speeding up LLM inferences. \hfill{Jan 2026}\\
+  {\nemph{Cerebras}}
+
+  \item {\bf Invited Talk}: Speculative Diffusion Decoding: Massively Speeding up LLM inferences. \hfill{Jan 2026}\\
+  {\nemph{Capital One}}
+
+  \item {\bf Keynote Talk}: Foundations for Constrained-aware Diffusion Models. \hfill{Dec 2025}\\
+  {\nemph{Constrained Optimization for Machine Learning (COML) Workshop at NeurIPS-25.}}
+
+  % Confirmed by the user as separate from the October 2025 Argonne talk.
+  \item {\bf Invited Talk}: Generative AI with Constraints for Scientific Explorations. \hfill{Nov 2025}\\
+  {\nemph{ORNL AI-CORE Workshop, Oak Ridge National Laboratory}}
+
+  \item {\bf Invited Talk}: Thrusting Generative AI for Scientific Discovery. \hfill{Oct 2025}\\
+  {\nemph{CORE Workshop, Argonne National Laboratories}}
+
+  \item {\bf Keynote talk}: Physics-aware Models for Power Grids. \hfill{Sep 2025}\\
+  {\nemph{Hexagon Workshop on Power Grids}}
+
+  % \item {\bf Invited Talk}: Physics-aware Models for Power Grids. \hfill{Sep 2025}\\
+  % {\nemph{Hexagon Workshop on Power Grids}}
+
+  \item {\bf Invited Talk}: Physics-aware Foundation Models for Scientific Discovery. \hfill{Sep 2025}\\
+  {\nemph{AI initiative, Argonne National Laboratories}}
+
+  \item {\bf Invited talk}: Robust and Safety-constrained Foundation Models. \hfill{Jul 2025}\\
+  {\nemph{The Trillion Parameter Consortium}}
+
+  \item {\bf Invited talk}: Constrained-diffusion Models for Physics-guided Discovery. \hfill{Jul 2025}\\
+  {\nemph{USNCCM18}}
+
+  \item {\bf Invited talk}: Simultaneous Multi-Robot Motion Planning with Projected Diffusion Models. \hfill{Jun 2025}\\
+  {\nemph{PloutosAI}}
+
+  \item {\bf Spotlight presentation}: Towards Physics-Aware Generative Inverse Solvers. \hfill{Jun 2025}\\
+  {\nemph{DOE workshop on inverse design}}
+
+  \item {\bf Invited talk}: Generative AI for Science. \hfill{Jun 2025}\\
+  {\nemph{TED-X Chantilly High School}}
+
+  \item {\bf Google talk}: Conversational audits for Privacy Exploits in LLM Agents. \hfill{May 2025}\\
+  {\nemph{Google Research}}
+
+  \item {\bf Panelist}: Combining AI and ORMS for better trustworthy Decision Making.
+  \hfill {Mar 2025}\\
+  \nemph{AAAI 2025 Bridge Program}
+
+  \item {\bf Invited participant and group lead}: 
+  On the Safety of Foundations Models for Autonomous BioLabs.
+  \hfill {Feb 2025}\\
+  \nemph{DOE Workshop on Envisioning Frontiers in AI and Computing for Biological Research}
+
+  \item {\bf Keynote talk}: Privacy and Fairness issues in Large Language Models.
+  \hfill {Nov 2024}\\
+  \nemph{S-HPC Workshop, at Supercomputing 24}
+
+  \item {\bf Invited talk}: Unfairness in Constrained Machine Learning.
+  \hfill {Nov 2024}\\
+  \nemph{Ohio State University, Department of Computer Science}
+
+  \item {\bf Invited talk}: Constraining diffusion models for scientific applications.
+  \hfill {Oct 2024}\\
+  \nemph{UVA LLM Workshop}
+
+  \item {\bf Invited talk}: Privacy and Fairness in Resource Allocations. \hfill{Oct 2024}\\
+  \nemph{2024 Federal Committee on Statistical Methodology (FCSM) Research and Policy Conference}
+
+  \item {\bf Invited talk}: Constrained Diffusion for Science and Engineering.\hfill {Oct 2024}\\
+  \nemph{Oklahoma State University, School of Industrial Engineering and Management}
+
+  \item {\bf Invited talk}: Constrained Diffusion for Science and Engineering.\hfill {Sep 2024}\\
+  \nemph{University of Virginia, Department of Systems and Information Engineering}
+
+  \item {\bf Podcast invited speaker}: 
+  NSI Cyber and Tech Center: "Unleashing Innovation: Navigating Game Changing Technologies" -- episode on open source large language model.
+  \hfill{Jul 2024}\\
+  \nemph{National Security Institute at George Mason University's Antonin Scalia Law School}
+
+  \item {\bf Invited participant and group lead}: 
+  {US-UK Scientific Forum on Science in the Age of AI.} \hfill{Jun 2024}\\
+  \press{https://www.nasonline.org/programs/scientific-forum/age-of-AI.html}{{\nemph{National Academy of Sciences}}}
+
+  \item {\bf Panelist}: {AI and OR summer school.} \hfill{May 2024}\\
+  \press{https://ai-score.github.io}{{\nemph{AI-SCORE}}}
+
+  \item {\bf Invited talk}: Fairness in ML: The curious case of computational shortcuts and hardware choices. \hfill{May, 2024}\\
+  \press{https://www.youtube.com/watch?v=WjJ40BU31vw}{{\nemph{BuzzRobot}}}
+
+  \item {\bf Invited talk}: The Principle of Data Minimization in Machine Learning. \hfill{Apr, 2024}\\
+  {\nemph{Google Research Seminars}}
+
+  \item {\bf Media cover}: 
+  {Building fairness into AI is crucial – and hard to get right.} \hfill {Mar 2024} \\
+  \press{https://theconversation.com/building-fairness-into-ai-is-crucial-and-hard-to-get-right-220271}{{\nemph{The Conversation}}}, 
+  CHED/QR Radio
+
+  \item {\bf Invited talk}: Responsible AI in Decision Making Processes. \hfill{Feb 2024}\\
+  {\nemph{Amazon Research Seminars}}
+  
+  \item {\bf Keynote talk}: {Privacy and Fairness in Societal Systems.} \hfill{Nov 2023}\\
+  {\nemph{Workshop on the Tradeoffs in Ethical AI}, INRIA, France}
+
+  \item {\bf Invited talk}: {Responsible AI: Privacy and Fairness in Decision Making and Learning Tasks.} \hfill{Nov 2023}\\
+  {\nemph{TOC FOR FAIRNESS, Simons Collaboration on the Theory of Algorithmic Fairness}}
+
+  \item {\bf Panelist}: {Navigating the Frontiers of Artificial Intelligence.} \hfill{Oct 2023}\\
+  {\em  The Center for Politics, University of Virginia}
+
+  \item {\bf Invited talk}: {Optimization and Learning for Science and Engineering.} \hfill{Oct 2023}\\
+  {\em  Conference on Complex Systems 2023}
+
+  \item {\bf Invited talk}: {ML for Optimization and Optimization for ML.} \hfill{Sep 2023}\\
+  {\em  AI/ML Seminar Series, University of Virginia}
+
+  \item {\bf Keynote talk}: {The Unintended Societal Effects of Privacy in Decision and Learning Tasks.} \hfill{Aug 2023}\\
+  {\em  IJCAI-2023, International Workshop on Mining Actionable Insights from Social Networks}
+
+  \item {\bf Invited talk}: {End-to-end Constrained Optimization Learning.} \hfill{Jul 2023}\\
+  {\em  ACP Summer School: Machine Learning for Constraint Programming}
+
+  \item {\bf Invited talk}: {Differential Privacy for Power Systems.} \hfill{Jun 2023}\\
+  {\em  DTU PES Summer School}
+
+  \item {\bf Invited talk}: {Optimization Proxies and Differentiable Optimization for Decision Making.} \hfill{Jun 2023}\\
+  {\em  MARS Seminar, Pacific Northwest National Laboratory (PNNL)}
+
+  \item {\bf Invited talk}: {Constrained-aware Machine Learning in Energy Systems.} \hfill{Jun 2023}\\
+  {\em  IEEE Power and Energy Society webinar series}
+
+  \item {\bf Invited talk}: {Responsible AI: Privacy and Fairness in Decision and Learning Tasks.} \hfill{Apr 2023}\\
+  {\em  UC San Diego}
+
+  % Final title supplied in email 1874f8f7bdb784b5 (April 4, 2023);
+  % the completed talk is confirmed in email 187629a0bde96c5b (April 8, 2023).
+  \item {\bf Invited Talk}: Responsible AI: Privacy and Fairness in Decision and Learning Systems. \hfill{Apr 2023}\\
+  {\nemph{Department of Computer Science and Engineering, Texas A\&M University}}
+
+  \item {\bf Panelist}: {ChatGPT: Charms and Challenges.} \hfill{Apr 2023}\\
+  {\em  Syracuse University}
+
+  \item {\bf Invited talk}: {Responsible AI: Privacy and Fairness in Decision and Learning Tasks.} \hfill{Mar 2023}\\
+  {\em  University of Virginia}
+
+  \item {\bf Invited talk}: {Constrained-Aware Machine Learning.} \hfill{Feb 2023}\\
+  {\em  Washington University in St.~Louis}
+
+  \item {\bf Invited talk}: {Differential Privacy for Power Systems.} \hfill{Jan 2023}\\
+  {\em  Los Alamos National Lab's 5th Grid Science Winter School and Conference}
+
+  \item {\bf Panelist}: {Algorithmic Fairness and its Intersections.} \hfill{Dec 2022}\\
+  \press{https://neurips.cc/virtual/2022/tutorial/55815}
+  {\em Thirty-sixth Conference on Neural Information Processing Systems (NeurIPS)}
+
+  \item {\bf Tutorial}: {End-to-end constrained optimization learning.} \hfill{Dec 2022}\\
+  \press{https://aixia2022.uniud.it/}{\em 21st International Conference of the Italian Association for Artificial Intelligence (AIxIA 2022)}
+
+  \item {\bf Media cover}: 
+  {How network pruning can skew deep learning models.} \hfill {Nov 2022}\\ 
+  \press{https://www.sciencedaily.com/releases/2022/11/221102115535.htm}{{\em Science Daily}}~
+  \press{https://techxplore.com/news/2022-11-network-pruning-skew-deep.html}{TechXplore}~
+  \press{https://www.eurekalert.org/news-releases/970000}{AAAS EurekAlert}~
+
+  \item {\bf Invited talk}: {Disparate Impacts in Privacy-preserving Machine Learning.} \hfill{Nov 2022}\\
+  {\em Washington University in St.~Louis} 
+  % {\em University of Maryland, College Park}  \hfill {Nov 2022}
+  %{\em New Jersey Institute of Technology}    \hfill {Dec 2022}
+
+  \item {\bf Tutorial}: {Decision Focused Learning.} \hfill{Oct 2022}\\
+  \em{Dagstuhl seminar on Data-Driven Combinatorial Optimisation}
+  
+  \item {\bf Media interview}: {Privacy and Fairness in AI.} \hfill Jul/Sep 2022\\
+  \press{https://news.syr.edu/blog/2022/08/03/professor-receives-award-for-outstanding-research-in-privacy-enhancing-technologies/}{Syracuse Media Report}~
+  \press{https://web.archive.org/web/20240615000841/https://artsci.nmsu.edu/news-events/2022/07/nmsu-alumnus-gains-international-recognition-for-research-on-privacy-and-fairness-in-ai.html}{NMSU News}
+  \press{https://www.lcsun-news.com/story/news/education/nmsu/2022/09/03/nmsu-alum-gains-international-recognition-for-research-on-ai-privacy/65467086007/}{Sun News}
+
+  \item {\bf Media interview}: {Google Scholar Research Award.} \hfill Jun 2022\\
+  \press{https://news.syr.edu/blog/2022/06/22/two-professors-win-prestigious-google-research-scholar-awards/}{Syracuse Media Report}
+
+  \item {\bf Tutorial}: {Impacts of Data Privacy and Equity on Public Policy.} \hfill {Jun 2022}\\ 
+  \press{https://www.youtube.com/watch?v=ersvD5Nja98&t=8s&ab_channel=FerdinandoFioretto}{\em ACM Conference on Fairness, Accountability, and Transparency (FAccT)}
+
+  \item {\bf Panelist}: Fostering the Use of AI for Power System Transformation. \hfill Jun 2022\\
+  \press{https://www.climatechange.ai/webinars}{\em Climate Change AI}
+
+  \item {\bf Media interview}: {NSF CAREER Award.} \hfill Jun 2022\\
+  \press{https://ecs.syracuse.edu/about/news/electrical-engineering-and-computer-science-professor-ferdinando-fioretto-receives-national-science-foundation-nsf-career-award}{Syracuse Media Report}
+
+  \item {\bf Invited talk}: End-to-end constrained deep learning optimization. \hfill Mar 2022\\
+  {\em Hall of Science (Kantar.com)} 
+
+  \item {\bf Panelist}: {AAAI-22 DC - Career Panel.} \hfill {Feb 2022}\\
+  \press{https://aaai.org/Conferences/AAAI-22/doctoral-consortium-program/}{\em 36th AAAI Conference on Artificial Intelligence (AAAI)}
+
+  \item {\bf Invited talk}: {Privacy-preserving ML and decisions-making: uses and unintended disparate effects.}   \hfill {Feb 2022}\\
+  \press{https://prisec-ml.github.io/}{\em PriSec-ML (virtual seminars)}
+
+  \item {\bf Media interview}:  {AI for Climate Change.} \hfill {Dec 2021}\\ 
+  \press{https://www.rainews.it/tgr/puglia/notiziari/index.html?/tgr/video/2021/12/ContentItem-4aae6540-8707-4a9f-8b6d-3ec515470539.html}
+  %https://www.raiplay.it/programmi/playdigital}{RaiPlay} 
+  {RaiNews}
+
+  \item {\bf Popular Media Report}: ISSNAF Young Investigator Award. \hfill {Nov 2021}\\
+  \press{https://www.lavocedinewyork.com/people/nuovo-mondo/2021/12/10/issnaf-premia-i-migliori-giovani-ricercatori-italiani-in-usa-e-chiude-un-anno-di-nuovi-progetti/}{New York Voice}~
+  \press{https://www.aise.it/comunit\%C3\%A0/issnaf-premia-i-migliori-giovani-ricercatori-italiani-negli-usa/169636/}{AISE}~
+  {\em Il Mattino}~
+  \press{https://startupitalia.eu/166650-20211126-dallai-alla-letteratura-i-ricercatori-italiani-che-innovano-in-nord-america}{{\em StartupItalia}}~
+  \press{https://web.archive.org/web/20230930120314/https://citymilano.com/2021/11/25/dalla-sostenibilita-globale-allinnovazione-nelle-scienze-umane-ecco-i-migliori-giovani-ricercatori-italiani-in-nord-america/}{{\em Zox}}~
+  \press{https://www.puglianews24.eu/dalla-puglia-ad-harvard-per-studiare-i-geni-e-combattere-la-leucemia-62441.html}{{\em PugliaNews}}
+  
+  \item {\bf Invited talk}:  {Deep Constraint Learning: Applications and Privacy Considerations.} \hfill {Nov 2021}\\
+  \press{https://www.youtube.com/watch?v=eyKhU3GzdYA&ab_channel=ISSNAF-ItalianScientistsandScholarsinNorthAmericaFoundation}{\em Italian Scientists \& Scholars in North America Foundation} 
+  
+  \item \textbf{Plenary Keynote talk}: Constraint-based Differential Privacy. \hfill Oct 2021\\
+  \press{https://cp2021.lirmm.fr/submissions/1002}{\em The International Conference on Principle and Practice of Constraint Programming (CP 2021)}, 
+  
+  \item {\bf Popular Media interview}: {Deep Learning for Engineering Applications.} \hfill {Nov 2021}\\ 
+  \press{https://blum.vision/?lang=en}{{\em Blum News}} 
+
+  \item \textbf{Invited talk}: Privacy-Preserving Machine Learning: Uses and Unintended Disparate Effect. \hfill Sep 2021\\
+  {\em ASPI Seminar (Syracuse University)} 
+  
+  \item \textbf{Invited talk}: Differential Privacy and Machine Learning. \hfill May 2021\\
+  {\em SUPA ECS workshop for High School Teachers}
+  
+  % \item {\it Invited Talk, REsearch Exposure in Socially Relevant Computing}
+  % \hfill {Apr 2021}
+
+  \item {\bf Invited talk}: Deep Constraint Learning for Critical Engineering Systems. \hfill {Nov 2020}\\
+  \press{https://www.youtube.com/watch?v=eyKhU3GzdYA&ab_channel=ISSNAF-ItalianScientistsandScholarsinNorthAmericaFoundation}{\em Italian Scientists \& Scholars in North America Foundation} 
+  
+  \item {\bf Tutorial}: {Tutorial on Multiagent Optimization.} \hfill {Feb 2020}\\ 
+  \press{https://www2.isye.gatech.edu/~fferdinando3/cfp/AAAI20/}{\em AAAI Conference on Artificial Intelligence (AAAI 2020)} 
+  
+  \item {\bf Media cover}: {Multiagent Systems.} \hfill{Feb 2020}\\
+  \press{https://www.agendadigitale.eu/cultura-digitale/i-sistemi-multiagente-cosi-governiamo-lintelligenza-artificiale/}{NetworkDigital360} 
+
+  \item {\bf Invited talk}:  Privacy-Preserving Artificial Intelligence. \hfill {Jun 2019}\\
+  {\em University of Parma (CS Dept)} 
+
+  \item {\bf Tutorial}: {Tutorial on Multiagent Optimization for IoT Applications.} \hfill {May 2019}\\ 
+  {\em International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2019)}
+
+  \item {\bf Invited talk}: Differential Privacy for AI Applications\\
+  {\em University of Southern California - Information Sciences Institute.} \hfill {Jan 2019}\\
+  {\em Michigan State University.} \hfill {Feb 2019}
+
+  \item {\bf Invited talk}: Privacy Preserving Artificial Intelligence\\
+  {\em Syracuse University.} \hfill {Feb 2019}\\
+  {\em Drexel University.} \hfill {Feb 2019}\\
+  {\em University of Arkansas.} \hfill {Feb 2019}\\
+  {\em Colorado State University.} \hfill {Mar 2019}\\
+  {\em University of Connecticut.} \hfill {Mar 2019}
+  % {\em University of New Mexico} \hfill {Mar 2019}
+
+  %{\em Missouri University of Science and Technology} \hfill {Feb 2019}
+  % {\em University of Denver} \hfill {Jan 2019}
+
+	% \item {\it AI Lab Seminar}, University of Michigan (EECS Dept)
+	% \hfill {Aug 2018}
+
+   % \item {\it Invited Presentation}, 
+	% Privacy in Machine Learning and Artificial Intelligence Workshop 
+	% (ICML/IJCAI/AAMAS 2018)
+	% \hfill {Jun 2018}
+
+	% \item {\it AI Seminar}, University of Southern California Information Sciences Institute (USC ISI)
+	% \hfill {Mar 2018}
+
+	% \item {\bf Seminar}: Differential Privacy for AI Applications\\
+	% {\em New Mexico State University} \hfill {Mar 2018}
+
+	\item {\bf Tutorial}: {Tutorial on Constrained Multi-agent Optimization.} \hfill {Feb 2018}\\
+	\press{https://www2.isye.gatech.edu/~fferdinando3/cfp/AAAI20/}{\em AAAI Conference on Artificial Intelligence (AAAI 2018)} 
+  	
+
+	\item {\bf Plenary Keynote talk}: Distributed Constraint Optimization for Smart Energy Networks. \hfill {Nov 2017}\\
+    {\em Italian Conference on Artificial Intelligence (AI*IA 2017)}
+	
+
+	\item {\bf Invited talk}: Distributed Constraint Optimization\\
+	{\em Delft University (TU Delft).} \hfill {Apr 2016}\\
+ 	{\em University of Udine.} \hfill {Apr 2016} \\ 
+	{\em New Mexico State University.} \hfill {Mar 2016}
+	
+	\item {\bf Invited talk}: Large Neighboring Search for Distributed Constrained Optimization. \hfill {Mar 2016}\\
+	{\em Ben-Gurion University of the Negev}
+\end{itemize}
+
+	%\pagebreak
+
+% section_service
+%!TEX root=cvFioretto.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CV Fioretto
+% Service
+%	PC
+%	Reviewer
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\sectionTitle{Internal Service}{}%{\faPencil}
+
+\smallskip
+\subsectionTitle{School/Department Service (at UVA)}
+  \begin{itemize}
+    \item Member, Engineering Research Advisory Council (ERAC) \hfill 2026 -- 2027
+    \item Chair, Faculty Search Committee (Tenure Track) \hfill 2026
+    \item Member, AI Education Programs committee \hfill 2025
+    \item Member, Faculty Search Committee (Teaching track) \hfill 2024 -- 2025
+    \item Member, Graduate Program Committee \hfill 2023 -- 2025
+    \item Advisor, ACM SIGAI at UVA  \hfill 2023 -- 2024
+  \end{itemize}
+
+\subsectionTitle{School/Department Service (at SU)}
+  \begin{itemize}
+    \item Curriculum Committee \hfill 2023 -- 2024
+    \item Prepare and Grade Qualifier exam (Programming/Data Structure) \hfill 2022 -- 2023
+    \item Academic Integrity panelist \hfill 2021 -- 2022
+    \item Remembrance Scholars Selection Committee \hfill 2022
+  \end{itemize}
+
+
+\sectionTitle{Professional Service}{}%{\faPencil}
+\smallskip
+\subsectionTitle{Conference Chair}
+\begin{itemize}    
+    \item {\bf International Conference on Principles and Practice of Constraint Programming (CP)}  \hfill{2022} \\
+    {\em with Roie Zivan}
+\end{itemize}
+
+\subsectionTitle{Workshop Chair}
+  \begin{itemize}
+    \item 
+    {\bf Sixth AAAI Workshop on Privacy Preserving Artificial Intelligence (PPAI)}, at AAAI   \hfill{2025}
+    \\{\em with Juba Ziani, Wanrong Zhang, and Jeremy Seeman}
+
+    \item
+    {\bf Algorithmic Fairness through the lens of Metrics and Evaluation (AFME)}, at NeurIPS \hfill {2024}
+    \\{\em with Awa Dieng, Miriam Rateike, and Golnoosh Farnadi}
+
+    \item 
+    {\bf AAAI Workshop on Learnable Optimization (LEARNOPT)}, at AAAI   \hfill{2024}
+    \\{\em with Elias B. Khalil, Pascal Van Hentenryck, Jan Drgona, Draguna Vrabie, and Priya Donti}
+
+    \item 
+    {\bf Fifth AAAI Workshop on Privacy Preserving Artificial Intelligence (PPAI)}, at AAAI   \hfill{2024}
+    \\{\em with Juba Ziani, Christine Task, and Niloofar Mireshghallah}
+
+    \item
+    {\bf Algorithmic Fairness through the lens of Time (AFT)}, at NeurIPS \hfill {2023}
+    \\{\em with Awa Dieng, Miriam Rateike, and Golnoosh Farnadi}
+
+    \item 
+    {\bf Workshop on Optimization and Learning in Multi-Agent Systems}, at AAMAS \hfill{2023}
+    \\{\em with Hau Chan, Jiaoyang Li, Filippo Bistaffa, and James Kotary}
+
+    \item 
+    {\bf Fourth AAAI Workshop on Privacy Preserving Artificial Intelligence (PPAI)}, at AAAI   \hfill{2023}
+    \\{\em with Catuscia Palamidessi, and Pascal Van Hentenryck}
+
+    \item
+    {\bf Algorithmic Fairness through the lens of Causality and Privacy (AFCP)}, at NeurIPS \hfill {2022}
+    \\{\em with Awa Dieng, Miriam Rateike, and Golnoosh Farnadi}
+
+    \item 
+    {\bf Workshop on Optimization and Learning in Multi-Agent Systems}, at AAMAS \hfill{2022}
+    \\{\em with Hau Chan and Jiaoyang Li}
+
+    \item 
+    {\bf Third AAAI Workshop on Privacy Preserving Artificial Intelligence (PPAI)}, at AAAI   \hfill{2022}
+    \\{\em with Aleksandra Korolova and Pascal Van Hentenryck}
+    \item 
+    {\bf AAAI Workshop on Machine Learning for Operational Research (ML4OR)}, at AAAI   \hfill{2022}
+    \\{\em with Emma Frejinger, Elias Khalil, and Pashootan Vaezipoor}
+    \item 
+    {\bf Second AAAI Workshop on Privacy Preserving Artificial Intelligence (PPAI)}, at AAAI   \hfill{2021}
+    \\{\em with Pascal Van Hentenryck and Richard W. Evans}
+    \item 
+    {\bf Workshop on Optimization and Learning in Multi-Agent Systems (OptLearnMAS)}, at AAMAS \hfill{2021}
+    \\{\em with Amulya Yadev, Gauthier Picard, and Bryan Wilder}
+    \item 
+    {\bf First AAAI Workshop on Privacy Preserving Artificial Intelligence (PPAI)}, at AAAI   \hfill{2020}
+    \\{\em with Pascal Van Hentenryck and Rachel Cummings}
+    \item 
+    {\bf Workshop on Optimization and Learning in Multi-Agent Systems (OptLearnMAS)}, at AAMAS \hfill{2020}
+    \\{\em with Bryan Wilder and Long Tran-Thanh}
+    \item 
+    {\bf Workshop on Optimization in Multi-Agent Systems (OptMAS)}, at AAMAS \hfill{2019}
+    \\{\em with Archie Chapman and Long Tran-Thanh}
+    \item 
+    {\bf Workshop on Optimization in Multi-Agent Systems (OptMAS)}, at FAIM18 \hfill{2018}
+    \\{\em with Archie Chapman, Long Tran-Thanh, and Roie Zivan}
+  \end{itemize}
+  
+\subsectionTitle{Conference Organizing Committee}
+  \begin{itemize}
+    \item {\bf Steering Committee Chair}:
+    The Second Summer School on AI and OR (AISCORE) 
+    \hfill{2026}
+
+    \item {\bf Demonstrations Chair}: 
+    International Conference on Autonomous Agents and Multiagent Systems (AAMAS)
+    \hfill{2026}
+
+    \item {\bf Steering Committee Chair}:
+    The First Summer School on AI and OR (AISCORE) 
+    \hfill{2025}
+
+    % \item Harvard CRCS Workshop on AI for Social Good
+    % \begin{itemize}
+    %   \item \emph{Executive Committee} \hfill {2021}
+    % \end{itemize}
+    \item {\bf Tutorial Chair}:
+    The ACM International Conference on AI in Finance (ICAIF) 
+    \hfill{2025}
+
+    \item {\bf Demo Track Chair}: 
+    International Joint Conference on Artificial Intelligence (IJCAI)
+    \hfill{2023}
+
+    \item {\bf Scholarship Chair}: 
+    International Conference on Autonomous Agents and Multiagent Systems (AAMAS)
+    \hfill{2023}
+
+    \item {\bf Tutorial Chair}: 
+    International Conference on Autonomous Agents and Multiagent Systems (AAMAS)
+    \hfill{2022}
+    
+  \item {\bf Track Chair}: 
+  {International Conference on Principles and Practice of Constraint Programming (CP)}
+    %\item \emph{, Multiagent and Parallel CP} 
+    \hfill{2018 -- 2019}
+    
+  \item {\bf Track Chair}: 
+  International Conference on Autonomous Agents and Multiagent Systems (AAMAS)
+  (For Learning and Adaptation track)
+  \hfill{2025}
+
+
+  \item {\bf Publicity Chair}: {International Conference on Logic Programming (ICLP)}
+  \hfill{2019}
+
+  \item {\bf Track Chair}: {International Symposium on Mathematical Programming (ISMP)}
+%    \emph{Parallel Processing (Constraint Programming cluster)}
+  \hfill{2018}
+ 
+\end{itemize}
+
+
+\subsectionTitle{Award Committee}
+  \begin{itemize}
+    \item ACP Early Career Researcher Award committee
+    \hfill{2024 -- 2026}
+    \item ISSNAF Mario Gerla Young Investigator Award 
+    \hfill{2023}
+  \end{itemize}
+
+\subsectionTitle{Service to Journals}
+  \begin{itemize}
+    \item {\bf Associate Editor}: INFORMS Journal on Computing 
+    \hfill{2026--present}
+
+    \item {\bf Associate Editor}: Journal of Artificial Intelligence Research (JAIR)
+    \hfill{2025--present}
+
+    \item {\bf Special Track Editor}: Journal of Artificial Intelligence Research (JAIR)
+    \emph{Special Track on Challenges in Pretraining} \hfill{2026--2027}
+
+    \item {\bf Editorial Board Member}: Artificial Intelligence (AIJ)
+    \hfill{2024--present}
+
+    \item {\bf Associate Editor}: IISE Transactions
+    \emph{Special issue on Federated Learning} \hfill{2023}
+
+  \item {\bf Guest Editor}: {Theory and Practice of Logic Programming (TPLP)}
+  \emph{Past and Present (and Future) of Parallel and Distributed Computation in (Constraint) Logic Programming} 
+  \hfill {2018}
+\end{itemize}
+
+
+% \subsectionTitle{Guest Editor}
+%   \begin{itemize}
+%   \item Special Issue of Theory and Practice of Logic Programming (TPLP): 
+%   Past and Present (and Future) of Parallel and Distributed Computation in (Constraint) Logic Programming \hfill {2018}
+%   \\(with Enrico Pontelli)
+%   \end{itemize}
+
+% \subsectionTitle{Editorial Board}
+%   \begin{itemize}
+%   \item Proceedings on Privacy Enhancing Technologies (PoPETs) 
+%   \hfill {2022}
+%   \end{itemize}
+
+\subsectionTitle{Senior Area Chair}
+\begin{itemize}
+  \item AAAI Conference on Artificial Intelligence (AAAI) \hfill {2026 -- 2027}
+  \item ACM Conference on Fairness, Accountability, and Transparency (FAccT) \hfill {2023 -- 2026}
+  \item International Conference on Autonomous Agents and Multi-Agent Systems (AAMAS) \hfill {2026}
+  \item International Joint Conference on Artificial Intelligence (IJCAI) \hfill {2024 -- 2025}
+\end{itemize}
+
+\subsectionTitle{Area Chair / Senior Program Committee}
+\begin{itemize}
+  \item Neural Information Processing Systems (NeurIPS)  \hfill {2024 -- 2026}
+  \item International Conference on Machine Learning (ICML) \hfill {2024 -- 2026}
+  \item International Conference on Learning Representations (ICLR) \hfill {2026}
+  \item AAAI Conference on Artificial Intelligence (AAAI) \hfill {2020 -- 2025}
+  \item International Conference on Autonomous Agents and Multi-Agent Systems (AAMAS) \hfill {2023 -- 2025}
+  \item International Joint Conference on Artificial Intelligence (IJCAI) \hfill {2021 -- 2023}
+  \item European Conference on Artificial Intelligence (ECAI) \hfill {2023 -- 2024}
+  \item International Conference on Principles and Practice of Constraint Programming (CP) \hfill{2018, 2019, 2022} 
+\end{itemize}
+
+\subsectionTitle{Workshop/Tutorial Proposal Reviewer}
+\begin{itemize}
+  \item International Conference on Machine Learning (ICML) \hfill 2024 -- 2025
+
+  \item Neural Information Processing Systems (NeurIPS)  \hfill {2023, 2024}
+
+  \item International Conference on Autonomous Agents and Multi-Agent Systems (AAMAS) \hfill {2022}
+\end{itemize}
+
+
+\subsectionTitle{Program Committee}
+\begin{itemize}
+  \item Conference on Computer Vision and Pattern Recognition (CVPR) 
+  \hfill 2026
+
+  \item ACM Computer and Communications Security (CCS)
+  \hfill {2024 -- 2026}
+
+  \item ACM Computer and Communications Security Asia (CCS Asia)
+  \hfill {2026}
+
+  \item International Conference on Neuro-symbolic Systems (NeuS)
+  \hfill {2026}
+
+  \item Bridge Program on AI and OR, at AAAI
+  \hfill {2025}
+
+  \item IEEE Smartgridcomm
+  \hfill{2025}
+
+  \item Neural Information Processing Systems (NeurIPS) 
+  \hfill {2020 -- 2023}
+
+  \item International Conference on Machine Learning (ICML) 
+  \hfill{2021 -- 2024} 
+  % 2022: 3 papers
+
+  \item International Conference on Learning Representations (ICLR)
+  \hfill{2021 -- 2025}
+
+  \item Privacy Enhancing Technologies Symposium (PETS) 
+  \hfill {2021 -- 2023}
+
+  \item Electric Power System Research (PSCC)
+  \hfill{2022}
+  % 2 papers
+
+  \item International Conference on Logic Programming (ICLP) 
+  \hfill {2021}
+
+  \item International Conference on Principles and Practice of Constraint Programming (CP) 
+  \hfill{2016 -- 2018, 2021} 
+
+  \item International Joint Conference on Artificial Intelligence (IJCAI) 
+  \hfill {2016 -- 2020}
+
+  \item European Conference on Machine Learning (ECML) 
+  \hfill {2020}
+
+  \item International Symposium on Combinatorial Search (SoCS) 
+  \hfill {2015 -- 2020}
+
+  \item International Workshop on Optimization and Learning in 
+        Multi-Agent Systems (OptLearnMAS) 
+  \hfill {2020}
+
+  \item AAAI Conference on Artificial Intelligence (AAAI) 
+  \hfill {2018 -- 2019}
+
+  \item Italian Conference on Computational Logic (CILC) 
+  \hfill {2017 -- 2019}
+
+  \item Distributed Artificial Intelligence (DAI) 
+  \hfill {2019}
+
+  \item European Conference on Artificial Intelligence (ECAI) 
+  \hfill {2016 -- 2018}
+
+  \item International Workshop on Optimization in Multi-Agent Systems (OptMAS) 
+  \hfill {2016 -- 2017}
+
+  \item Italian Conference on Artificial Intelligence (AI*IA) 
+  \hfill {2017}
+\end{itemize}
+
+
+\subsectionTitle{Journal Reviewer}
+\begin{itemize}
+  \item Harvard Data Science Review \hfill{2024} 
+
+  \item INFORMS Journal on Computing \hfill{2022, 2023}
+  % 2022: 1 paper 
+  % 2023: 1 paper (review)
+  
+  \item  Transactions on Machine Learning Research (TMLR) \hfill{2022}
+
+  \item Journal of Artificial Intelligence Research (JAIR) \hfill{2016 -- 2022}
+  % 2020: 2 papers
+  % 2021: 2 paper
+  % 2022: 1 paper
+
+  \item Artificial Intelligence Journal (AIJ) \hfill{2016 -- 2021}
+  % 2020: 2 papers
+  % 2021: 1 paper + review
+
+  \item Journal of Machine Learning Research (JMLR) \hfill{2021}
+  % 2021: 1 paper
+ 
+  \item IEEE Transactions on Smart Grid \hfill{2019 -- 2021}
+  % 2019: 1 paper
+  % 2020: 2 papers
+  % 2021: 1 paper
+
+  \item IEEE Transactions on Power Systems \hfill{2020 -- 2021}
+  % 2020: 1 paper
+  % 2021: 1 paper
+
+  \item IEEE Transactions on Dependable and Secure Computing \hfill{2020}
+  % 2020: 2 papers
+
+  \item IEEE Transactions on Information Forensics \& Security \hfill{2019 -- 2020}
+  % 2019: 1 paper
+  % 2020: 2 papers
+
+  \item Gates Open Research \hfill{2020}
+  % 2020: 2 papers
+
+  \item Patterns \hfill{2020}
+
+  \item Autonomous Agents and Multi-Agent Systems (JAAMAS) \hfill {2014 -- 2017, 2019 -- 2020, 2023}
+  % 2023: 1 paper 
+
+  \item Artificial Intelligence Review (AIR) \hfill{2016 -- 2017}
+  \item Fundamenta Informaticae Journal \hfill{2016 -- 2017}
+  \item AI Communications \hfill{2017}  
+  \item Algorithms for Molecular Biology (AMB) \hfill {2014}
+\end{itemize}
+
+\subsectionTitle{Doctoral Consortia Mentoring}
+\begin{itemize}
+    \item AAAI Conference on Artificial Intelligence (AAAI) \hfill {2022}
+\end{itemize}
+
+\subsectionTitle{Conference/Symposium/Workshop Reviewer}
+\begin{itemize}
+
+
+  \item European Control Conference (ECC) \hfill 2021
+
+  \item AAAI Conference on Artificial Intelligence (AAAI) \hfill {2014 -- 2017}
+  
+  \item International Conference on Autonomous Agents and Multiagent Systems (AAMAS) \hfill {2014 -- 2016}
+    
+  \item International Conference on Principles and Practice of Constraint Programming (CP) \hfill{2016 -- 2017} 
+  
+  \item International Conference on Principles and Practice of Multi-Agent Systems (PRIMA) \hfill{2016}
+  
+  \item International Joint Conference on Artificial Intelligence (IJCAI) \hfill {2015}
+  
+  \item International Conference on Logic Programming (ICLP) \hfill {2015}
+  
+  \item International Symposium on Combinatorial Search (SoCS) \hfill {2014}
+  
+  \item International Workshop on Distributed Constraint Reasoning (DCR) \hfill 2014
+  
+  \item EURO-Par Parallel Processing (EUROPAR) \hfill {2014}
+  
+  \item Principles and Practice of Declarative Programming (PPDP) \hfill {2014}
+\end{itemize}
+
+\subsectionTitle{Panel Reviewer}
+\begin{itemize}
+  \item 
+  NSF, CISE Panel \;($\times 3$) \hfill {2026}% CAREER | III
+  \item 
+  NSF, CISE Panel \hfill {2025}% CAREER
+  \item DARPA ISAT \hfill {2025}
+  \item 
+  ISSNAF TEF Research Grants \hfill {2025}%
+  \item 
+  AI Singapore Research - Governance Panel \hfill {2025}
+  \item 
+  NSF, TIP Panel \hfill {2025}% PDaSP
+  \item 
+  The Royal Society, Dorothy Hodgkin Fellowships \hfill {2025}%
+  \item 
+  NSF, CISE Panel \;($\times 2$) \hfill {2024}% III and CAREER
+  \item 
+  Austrian Research Promotion Agency (FFG) \hfill {2023}
+  \item 
+  NSF, Eng Panel \hfill {2023}
+  \item 
+  NSF, NRT Panel \hfill {2022}
+  \item 
+  NSF, SaTC Panel \hfill {2022} %
+  \item 
+  NSF, CISE Panel \hfill {2022} % RI 
+  \item 
+  Israel Science Foundation (IIS) (external reviewer) \hfill {2022 -- 2023}
+  \item 
+  Climate Change AI (CCAI) Grant \hfill {2022 -- 2023}
+  \item 
+  CUSE Grant, Syracuse University \hfill {2020 -- 2021}
+  \item 
+  NSF, CISE RI (external reviewer) \hfill {2020}
+\end{itemize}
+
+	%\newpage
+	% \input{section_references}
+	
+\end{document}
